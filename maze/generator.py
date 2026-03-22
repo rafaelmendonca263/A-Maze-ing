@@ -1,17 +1,31 @@
 class Cell:
-    def __init__(self):
-        self.north = True
-        self.east = True
-        self.south = True
-        self.west = True
-
+    def __init__(self, y, x):
+        self.cell = {"N": True,
+                     "E": True,
+                     "S": True,
+                     "W": True}
+        self.y = y
+        self.x = x
+    def __repr__(self):
+        return f"C({self.x},{self.y})"
 
 class Maze:
-    def __init__(self, width, height, entry, exit):
-        self.x = width
-        self.y = height
-        self.entry = entry
-        self.exit = exit
+    def __init__(self, height, width):
+        self.height = height
+        self.width = width
 
-    def maze_creator():
-        
+    def maze_creator(self):
+        maze_struct = []
+        for y in range(self.height):
+            row = []
+            for x in range(self.width):
+                row.append(Cell(y, x))
+            maze_struct.append(row)
+        for row in maze_struct:
+            print(row)
+        return maze_struct
+
+
+if __name__ == "__main__":
+    maze = Maze(height=10, width=10)
+    maze.maze_creator()
