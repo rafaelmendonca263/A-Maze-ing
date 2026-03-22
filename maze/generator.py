@@ -7,5 +7,11 @@ class Cell:
 
 
 class Maze:
-    def __init__(self):
-        pass
+    def __init__(self, width, height, entry, exit):
+        self.x = width
+        self.y = height
+        self.entry = entry
+        self.exit = exit
+
+    def maze_creator():
+        
