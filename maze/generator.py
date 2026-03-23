@@ -6,8 +6,10 @@ class Cell:
                      "W": True}
         self.y = y
         self.x = x
+
     def __repr__(self):
         return f"C({self.x},{self.y})"
+
 
 class Maze:
     def __init__(self, height, width):
