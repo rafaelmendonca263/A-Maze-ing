@@ -1,4 +1,3 @@
-
 class ConfigParser():
     def __init__(self, config_file: str) -> None:
         self.__config_file = config_file
