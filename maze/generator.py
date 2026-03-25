@@ -1,9 +1,12 @@
+import random
+
 class Cell:
     def __init__(self, y, x):
         self.cell = {"N": True,
                      "E": True,
                      "S": True,
                      "W": True}
+        self.visited = False
         self.y = y
         self.x = x
 
