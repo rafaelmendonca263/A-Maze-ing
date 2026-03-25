@@ -1,5 +1,5 @@
 class ConfigParser():
-    def __init__(self, config_file: str) -> None:
+    def __init__(self, config_file: str = "config.txt") -> None:
         self.__config_file = config_file
 
     def clean_line(self, line: str) -> str | None:
@@ -19,7 +19,7 @@ class ConfigParser():
         value = value.strip()
         return key, value
 
-    def load_config(self, config_file: str) -> dict | None:
+    def load_config(self, config_file: str = "config.txt") -> dict | None:
         try:
             with open(config_file, "r") as file:
                 config = {}
@@ -89,18 +89,18 @@ class ConfigParser():
         return validated_config
 
 
-def main():
-    config_parser = ConfigParser("config.txt")
-    config_info = config_parser.load_config("config.txt")
+def parser():
+    config_parser = ConfigParser()
+    config_info = config_parser.load_config()
     if config_info is not None:
         try:
             validated_config = config_parser.Validate_config(config_info)
-            print(validated_config)
-            # Este print em cima serve para ver se está correta
+            return validated_config
         except (KeyError, ValueError, FileNotFoundError) as e:
             print(f"Configuration validation error: {e}")
             exit(1)
 
 
 if __name__ == "__main__":
-    main()
+    validated_config = parser()
+    print(validated_config)
