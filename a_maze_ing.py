@@ -1,10 +1,10 @@
 
-from parsing.config_parser import config_parser
-from maze.generator import Maze
+import parsing.config_parser
 
 
 def main():
-    config = config_parser()
+    config = parsing.config_parser.main()
+    print(config)
 
 
 if __name__ == "__main__":
