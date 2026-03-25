@@ -1,15 +1,17 @@
 
 class ConfigParser():
-    def __init__(self, config_file: str):
+    def __init__(self, config_file: str) -> None:
         self.__config_file = config_file
 
-    def clean_line(self, line: str):
+    def clean_line(self, line: str) -> str | None:
         line = line.strip()
-        if line.startswith("#") or line == "":
-            return None
+        if "#" in line:
+            if line.startswith("#") or line == "":
+                return None
+            line = line.split("#", 1)[0].strip()
         return line
 
-    def split_key_value(self, line: str):
+    def split_key_value(self, line: str) -> tuple[str, str]:
         if "=" not in line:
             raise ValueError("Invalid configuration "
                              "format. Expected 'KEY=VALUE'.")
@@ -18,7 +20,7 @@ class ConfigParser():
         value = value.strip()
         return key, value
 
-    def load_config(self, config_file: str):
+    def load_config(self, config_file: str) -> dict | None:
         try:
             with open(config_file, "r") as file:
                 config = {}
@@ -41,7 +43,7 @@ class ConfigParser():
             print(f"An error occurred while reading the configuration: {e}")
             return None
 
-    def Validate_config(self, config: dict):
+    def Validate_config(self, config: dict) -> dict:
         validated_config = {}
         for key, value in config.items():
             if key is None or key == "":
