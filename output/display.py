@@ -1,49 +1,49 @@
-
-def upper_line(Maze):
-    if not Maze:
+from ..maze.generator import Maze
+def upper_line(row):
+    if not row:
         raise ValueError("Maze must be provided.")
     line = "+"
-    for cell in Maze:
-        if cell["N"] is True:
+    for cell in row:
+        if cell.direction["N"] is True:
             line += "---+"
         else:
             line += "   +"
     return line
 
 
-def lower_line(Maze):
-    if not Maze:
+def lower_line(row):
+    if not row:
         raise ValueError("Maze must be provided.")
     line = "+"
-    for cell in Maze:
-        if cell["S"] is True:
+    for cell in row:
+        if cell.direction["S"] is True:
             line += "---+"
         else:
             line += "   +"
     return line
 
 
-def middle_line(Maze):
-    if not Maze:
+def middle_line(row):
+    if not row:
         raise ValueError("Maze must be provided.")
     line = ""
-    for cell in Maze:
-        if cell["W"] is True:
+    for cell in row:
+        if cell.direction["W"] is True:
             line += "|"
         else:
             line += " "
         line += "   "
-    if Maze[-1]["E"] is True:
+    if row[-1].direction["E"] is True:
         line += "|"
     else:
         line += " "
     return line
 
 
-def display(Maze):
-    if not Maze:
+def display(maze):
+    if not maze:
         raise ValueError("Maze must be provided.")
-    for row in Maze:
+    for row in maze:
         line = upper_line(row)
         print(line)
         line = middle_line(row)
@@ -53,13 +53,8 @@ def display(Maze):
 
 
 if __name__ == "__main__":
-    Cell1 = {"N": True, "E": True, "S": True, "W": True}
-    Cell2 = {"N": True, "E": True, "S": True, "W": True}
-    Cell3 = {"N": True, "E": True, "S": True, "W": True}
-    Cell4 = {"N": True, "E": True, "S": True, "W": True}
-    Cell5 = {"N": True, "E": True, "S": True, "W": True}
-    Cell6 = {"N": True, "E": True, "S": True, "W": True}
-    Cell7 = {"N": True, "E": True, "S": True, "W": True}
-    Cell8 = {"N": True, "E": True, "S": True, "W": True}
-    Maze = [[Cell1, Cell2, Cell3, Cell4], [Cell5, Cell6, Cell7, Cell8]]
-    display(Maze)
+    maze = Maze(height=20, width=20, entry=(0, 0), exit=(19, 19))
+    maze.grid_creator()
+    maze.algoritm(0, 0)
+    
+    display(maze.grid)

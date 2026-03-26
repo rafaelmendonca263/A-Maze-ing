@@ -3,7 +3,7 @@ import random
 
 class Cell:
     def __init__(self, y, x, y_len, x_len):
-        self.cell = {
+        self.direction = {
                      "N": True,
                      "E": True,
                      "S": True,
@@ -33,10 +33,11 @@ class Cell:
 
 
 class Maze:
-    def __init__(self, height, width):
+    def __init__(self, height, width, entry=(0, 0), exit=(0, 0)):
         self.height = height
         self.width = width
-
+        self.entry = entry
+        self.exit = exit
 
     def grid_creator(self):
         grid = []
@@ -49,6 +50,8 @@ class Maze:
         for row in grid:
             print(row)
         self.grid = grid
+        self.define_entry(self.entry[0], self.entry[1])
+        self.define_exit(self.exit[0], self.exit[1])
         return grid
 
     def define_entry(self, x, y):
@@ -60,26 +63,28 @@ class Maze:
 
     def wall_delelte(self, x, y, nx, ny):
         if x == nx and y > ny:#N
-            self.grid[y][x].cell["N"] = False
-            self.grid[ny][nx].cell["S"] = False
+            self.grid[y][x].direction["N"] = False
+            self.grid[ny][nx].direction["S"] = False
         elif x == nx and y < ny:#S
-            self.grid[y][x].cell["S"] = False
-            self.grid[ny][nx].cell["N"] = False
+            self.grid[y][x].direction["S"] = False
+            self.grid[ny][nx].direction["N"] = False
 
-        elif y == ny and x < nx:
-            self.grid[y][x].cell["E"] = False
-            self.grid[ny][nx].cell["W"] = False
+        elif y == ny and x < nx:#E
+            self.grid[y][x].direction["E"] = False
+            self.grid[ny][nx].direction["W"] = False
 
-        elif y == ny and x > nx:
-            self.grid[y][x].cell["W"] = False
-            self.grid[ny][nx].cell["E"] = False
+        elif y == ny and x > nx:#W
+            self.grid[y][x].direction["W"] = False
+            self.grid[ny][nx].direction["E"] = False
 
     def algoritm(self, x, y):
         current = self.grid[y][x]
         current.visited = True
 
         directions = ["N", "S", "W", "E"]
-        for _ in range(4):
+        while (True):
+            if len(directions) == 0:
+                return
             dir = random.choice(directions)
             directions.remove(dir)
             if dir == "N" and not self.grid[y][x].maze_limit["N"]:
@@ -98,14 +103,9 @@ class Maze:
                 if not self.grid[y][x - 1].visited:
                     self.wall_delelte(x, y, x - 1, y)
                     self.algoritm(x - 1, y)
-            if directions == None:
-                return
 
 
 if __name__ == "__main__":
-    maze = Maze(height=5, width=5)
+    maze = Maze(height=5, width=5, entry=(0, 0), exit=(3, 2))
     maze.grid_creator()
-    maze.define_entry(0, 0)
-    maze.define_exit(3, 2)
-
     maze.algoritm(0, 0)
