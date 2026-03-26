@@ -1,5 +1,4 @@
-
-import parsing.config_parser
+from .parsing.config_parser import 
 
 
 def main():

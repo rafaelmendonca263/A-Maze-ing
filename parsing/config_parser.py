@@ -1,6 +1,6 @@
 class ConfigParser():
     def __init__(self, config_file: str = "config.txt") -> None:
-        self.__config_file = config_file
+        self.config_file = config_file
 
     def clean_line(self, line: str) -> str | None:
         line = line.strip()

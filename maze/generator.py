@@ -68,11 +68,9 @@ class Maze:
         elif x == nx and y < ny:#S
             self.grid[y][x].direction["S"] = False
             self.grid[ny][nx].direction["N"] = False
-
         elif y == ny and x < nx:#E
             self.grid[y][x].direction["E"] = False
             self.grid[ny][nx].direction["W"] = False
-
         elif y == ny and x > nx:#W
             self.grid[y][x].direction["W"] = False
             self.grid[ny][nx].direction["E"] = False
