@@ -41,6 +41,11 @@ class Maze:
         self.entry = entry
         self.exit = exit
 
+        self.grid_creator()
+        self.fourty_two()
+        self.dfs_backtracing(self.entry[0], self.entry[1])
+        self.output_hex()
+
     def grid_creator(self):
         grid = []
 
@@ -78,10 +83,9 @@ class Maze:
             self.grid[ny][nx].direction["E"] = 0
 
     def dfs_backtracing(self, x, y):
-        current = self.grid[y][x]
-        current.visited = True
+        self.grid[y][x].visited = True
 
-        directions = ["N", "S", "W", "E"]
+        directions = ["N", "E", "S", "W"]
         while (True):
             if len(directions) == 0:
                 return
@@ -150,6 +154,6 @@ class Maze:
                 output += hex(int(binarie, 2))[2:].upper()
             output += '\n'
         output += f"\n{self.entry[0]}, {self.entry[1]}"
-        output += f"\n{self.exit[0]}, {self.exit[1]}"
+        output += f"\n{self.exit[0]}, {self.exit[1]}\n"
         with open("output_maze.txt", "w") as f:
             f.write(output)

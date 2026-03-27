@@ -57,10 +57,10 @@ def display(maze):
 
 
 if __name__ == "__main__":
-    maze = Maze(height=19, width=19, entry=(0, 0), exit=(18, 18))
+    maze = Maze(height=10, width=10, entry=(2, 7), exit=(9, 9))
     maze.grid_creator()
     maze.fourty_two()
-    maze.dfs_backtracing(0, 0)
+    maze.dfs_backtracing(maze.entry[0], maze.entry[1])
 
     display(maze.grid)
     maze.output_hex()
