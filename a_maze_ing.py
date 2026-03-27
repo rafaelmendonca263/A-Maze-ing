@@ -1,6 +1,9 @@
+<<<<<<< HEAD
 from .parsing.config_parser import parser
 from maze.generator import Maze
 from output.display import display
+=======
+>>>>>>> f99f048 (update_solver)
 
 
 def main():
