@@ -55,11 +55,8 @@ class Maze:
             for x in range(self.width):
                 row.append(Cell(y, x, self.height, self.width))
             grid.append(row)
-<<<<<<< HEAD
-        for row in grid:
-            print(row)
-=======
->>>>>>> 95802734a6f4b866523c028605353fecb42d8928
+        #for row in grid:
+        #    print(row)
         self.grid = grid
         self.define_entry(self.entry[0], self.entry[1])
         self.define_exit(self.exit[0], self.exit[1])

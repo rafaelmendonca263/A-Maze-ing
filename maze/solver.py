@@ -23,7 +23,8 @@ def get_neighbors(position, maze):
 
 
 def solve_maze(maze, config):
-    entry = config["ENTRY"]
+
+    entry = config['ENTRY']
     exit = config["EXIT"]
     queue = deque([(entry, [])])
     visited = set()

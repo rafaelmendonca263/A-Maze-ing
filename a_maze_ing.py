@@ -5,15 +5,8 @@ from maze.solver import solve_maze
 
 
 def main():
-<<<<<<< HEAD
-    data = parser()
-    maze = Maze(data["WIDTH"], data["HEIGHT"], data["ENTRY"], data["EXIT"], data["OUTPUT_FILE"], data["PERFECT"])
-    display(maze.grid)
-=======
-    config = parser()  # dicionário validado
->>>>>>> 95802734a6f4b866523c028605353fecb42d8928
-
-    maze = Maze(config["HEIGHT"], config["WIDTH"], config["ENTRY"], config["EXIT"])
+    config = parser()
+    maze = Maze(config["HEIGHT"], config["WIDTH"], config["ENTRY"], config["EXIT"], config["OUTPUT_FILE"], config["PERFECT"])
     display = Display_Maze(maze, lambda m: solve_maze(m, config))  # passa o dict
     display.display()
 
