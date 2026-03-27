@@ -1,10 +1,6 @@
 from parsing.config_parser import ConfigParser
 from collections import deque
-from maze.generator import Maze
-from maze.generator import Cell
-#RAFA PRA TU CRIAR O LABIRINTO ESCREVE NO TERMINAL python3 -m output.display estando no root do projeto
-#Isso ja cria o labirinto perfeito com o 42 no centro, tambem ja fiz a funcao pra 
-# escrever a seed do maze no output_maze.txt que é criado no root
+
 
 def get_neighbors(position, maze):
     x, y = position
@@ -26,22 +22,19 @@ def get_neighbors(position, maze):
     return valid_neighbors
 
 
-def solve_maze(maze, config_parser: ConfigParser):
-    entry = config_parser.entry
-    exit = config_parser.exit
+def solve_maze(maze, config):
+    entry = config["ENTRY"]
+    exit = config["EXIT"]
     queue = deque([(entry, [])])
     visited = set()
     visited.add(entry)
-
     while queue:
         current_position, path = queue.popleft()
         if current_position == exit:
             return path
-
         neighbors = get_neighbors(current_position, maze)
         for direction, neighbor in neighbors:
             if neighbor not in visited:
                 visited.add(neighbor)
                 queue.append((neighbor, path + [direction]))
-
     return None

@@ -1,17 +1,15 @@
-<<<<<<< HEAD
-from .parsing.config_parser import parser
+from parsing.config_parser import parser
 from maze.generator import Maze
-from output.display import display
-=======
->>>>>>> f99f048 (update_solver)
+from output.display import Display_Maze
+from maze.solver import solve_maze
 
 
 def main():
-    config = parser(open("config.txt", "r"))
-    maze = Maze(height=10, width=10, entry=(2, 7), exit=(9, 9))
-    
-    display(maze.grid)
+    config = parser()  # dicionário validado
 
+    maze = Maze(config["HEIGHT"], config["WIDTH"], config["ENTRY"], config["EXIT"])
+    display = Display_Maze(maze, lambda m: solve_maze(m, config))  # passa o dict
+    display.display()
 
 
 if __name__ == "__main__":

@@ -1,7 +1,5 @@
 import random
-#RAFA PRA TU CRIAR O LABIRINTO ESCREVE NO TERMINAL python3 -m output.display estando no root do projeto
-#Isso ja cria o labirinto perfeito com o 42 no centro, tambem ja fiz a funcao pra 
-# escrever a seed do maze no output_maze.txt que é criado no root
+
 
 class Cell:
     def __init__(self, y, x, y_len, x_len):
@@ -54,8 +52,6 @@ class Maze:
             for x in range(self.width):
                 row.append(Cell(y, x, self.height, self.width))
             grid.append(row)
-        #for row in grid:
-        #    print(row)
         self.grid = grid
         self.define_entry(self.entry[0], self.entry[1])
         self.define_exit(self.exit[0], self.exit[1])
@@ -69,16 +65,16 @@ class Maze:
         self.grid[y][x].exit = True
 
     def remove_wall(self, x, y, nx, ny):
-        if x == nx and y > ny:#N
+        if x == nx and y > ny:
             self.grid[y][x].direction["N"] = 0
             self.grid[ny][nx].direction["S"] = 0
-        elif x == nx and y < ny:#S
+        elif x == nx and y < ny:
             self.grid[y][x].direction["S"] = 0
             self.grid[ny][nx].direction["N"] = 0
-        elif y == ny and x < nx:#E
+        elif y == ny and x < nx:
             self.grid[y][x].direction["E"] = 0
             self.grid[ny][nx].direction["W"] = 0
-        elif y == ny and x > nx:#W
+        elif y == ny and x > nx:
             self.grid[y][x].direction["W"] = 0
             self.grid[ny][nx].direction["E"] = 0
 
@@ -96,7 +92,7 @@ class Maze:
                     self.remove_wall(x, y, x, y - 1)
                     self.dfs_backtracing(x, y - 1)
             elif dir == "E" and not self.grid[y][x].maze_limit["E"]:
-                if not self.grid[y][x + 1].visited :
+                if not self.grid[y][x + 1].visited:
                     self.remove_wall(x, y, x + 1, y)
                     self.dfs_backtracing(x + 1, y)
             elif dir == "S" and not self.grid[y][x].maze_limit["S"]:
@@ -111,7 +107,6 @@ class Maze:
     def fourty_two(self):
         y = int(self.height / 2)
         x = int(self.width / 2)
-#4
         self.grid[y][x - 1].visited = True
         self.grid[y][x - 2].visited = True
         self.grid[y][x - 3].visited = True
@@ -124,11 +119,10 @@ class Maze:
         self.grid[y + 1][x - 1].visited = True
         self.grid[y + 2][x - 1].visited = True
 
-#2
         self.grid[y][x + 1].visited = True
         self.grid[y][x + 2].visited = True
         self.grid[y][x + 3].visited = True
-        
+
         self.grid[y][x + 3].visited = True
         self.grid[y - 1][x + 3].visited = True
         self.grid[y - 2][x + 3].visited = True
@@ -150,7 +144,11 @@ class Maze:
         output = ""
         for row in self.grid:
             for cell in row:
-                binarie = str(cell.direction["N"]) + str(cell.direction["E"]) + str(cell.direction["S"]) + str(cell.direction["W"])
+                binarie = (str(cell.direction["N"]) +
+                           str(cell.direction["E"]) +
+                           str(cell.direction["S"]) +
+                           str(cell.direction["W"])
+                           )
                 output += hex(int(binarie, 2))[2:].upper()
             output += '\n'
         output += f"\n{self.entry[0]}, {self.entry[1]}"
