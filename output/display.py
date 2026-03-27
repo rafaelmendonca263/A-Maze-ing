@@ -1,10 +1,12 @@
-from ..maze.generator import Maze
+from maze.generator import Maze
+
+
 def upper_line(row):
     if not row:
         raise ValueError("Maze must be provided.")
     line = "+"
     for cell in row:
-        if cell.direction["N"] is True:
+        if cell.direction["N"]:
             line += "---+"
         else:
             line += "   +"
@@ -16,7 +18,7 @@ def lower_line(row):
         raise ValueError("Maze must be provided.")
     line = "+"
     for cell in row:
-        if cell.direction["S"] is True:
+        if cell.direction["S"]:
             line += "---+"
         else:
             line += "   +"
@@ -28,12 +30,12 @@ def middle_line(row):
         raise ValueError("Maze must be provided.")
     line = ""
     for cell in row:
-        if cell.direction["W"] is True:
+        if cell.direction["W"]:
             line += "|"
         else:
             line += " "
         line += "   "
-    if row[-1].direction["E"] is True:
+    if row[-1].direction["E"]:
         line += "|"
     else:
         line += " "
@@ -53,8 +55,10 @@ def display(maze):
 
 
 if __name__ == "__main__":
-    maze = Maze(height=20, width=20, entry=(0, 0), exit=(19, 19))
+    maze = Maze(height=19, width=19, entry=(0, 0), exit=(18, 18))
     maze.grid_creator()
-    maze.algoritm(0, 0)
-    
+    maze.fourty_two()
+    maze.dfs_backtracing(0, 0)
+
     display(maze.grid)
+    maze.output_hex()

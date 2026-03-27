@@ -4,29 +4,29 @@ import random
 class Cell:
     def __init__(self, y, x, y_len, x_len):
         self.direction = {
-                     "N": True,
-                     "E": True,
-                     "S": True,
-                     "W": True}
+                     "N": 1,
+                     "E": 1,
+                     "S": 1,
+                     "W": 1}
         self.x = x
         self.y = y
         self.maze_limit = {
-                     "N": False,
-                     "E": False,
-                     "S": False,
-                     "W": False}
+                     "N": 0,
+                     "E": 0,
+                     "S": 0,
+                     "W": 0}
 
         self.visited = False
         self.entry = False
         self.exit = False
         if y == 0:
-            self.maze_limit["N"] = True
+            self.maze_limit["N"] = 1
         if y == y_len - 1:
-            self.maze_limit["S"] = True
+            self.maze_limit["S"] = 1
         if x == 0:
-            self.maze_limit["W"] = True
+            self.maze_limit["W"] = 1
         if x == x_len - 1:
-            self.maze_limit["E"] = True
+            self.maze_limit["E"] = 1
 
     def __repr__(self):
         return f"C({self.x},{self.y})"
@@ -47,8 +47,8 @@ class Maze:
             for x in range(self.width):
                 row.append(Cell(y, x, self.height, self.width))
             grid.append(row)
-        for row in grid:
-            print(row)
+        #for row in grid:
+        #    print(row)
         self.grid = grid
         self.define_entry(self.entry[0], self.entry[1])
         self.define_exit(self.exit[0], self.exit[1])
@@ -61,21 +61,21 @@ class Maze:
     def define_exit(self, x, y):
         self.grid[y][x].exit = True
 
-    def wall_delelte(self, x, y, nx, ny):
+    def remove_wall(self, x, y, nx, ny):
         if x == nx and y > ny:#N
-            self.grid[y][x].direction["N"] = False
-            self.grid[ny][nx].direction["S"] = False
+            self.grid[y][x].direction["N"] = 0
+            self.grid[ny][nx].direction["S"] = 0
         elif x == nx and y < ny:#S
-            self.grid[y][x].direction["S"] = False
-            self.grid[ny][nx].direction["N"] = False
+            self.grid[y][x].direction["S"] = 0
+            self.grid[ny][nx].direction["N"] = 0
         elif y == ny and x < nx:#E
-            self.grid[y][x].direction["E"] = False
-            self.grid[ny][nx].direction["W"] = False
+            self.grid[y][x].direction["E"] = 0
+            self.grid[ny][nx].direction["W"] = 0
         elif y == ny and x > nx:#W
-            self.grid[y][x].direction["W"] = False
-            self.grid[ny][nx].direction["E"] = False
+            self.grid[y][x].direction["W"] = 0
+            self.grid[ny][nx].direction["E"] = 0
 
-    def algoritm(self, x, y):
+    def dfs_backtracing(self, x, y):
         current = self.grid[y][x]
         current.visited = True
 
@@ -87,23 +87,67 @@ class Maze:
             directions.remove(dir)
             if dir == "N" and not self.grid[y][x].maze_limit["N"]:
                 if not self.grid[y - 1][x].visited:
-                    self.wall_delelte(x, y, x, y - 1)
-                    self.algoritm(x, y - 1)
+                    self.remove_wall(x, y, x, y - 1)
+                    self.dfs_backtracing(x, y - 1)
             elif dir == "E" and not self.grid[y][x].maze_limit["E"]:
                 if not self.grid[y][x + 1].visited :
-                    self.wall_delelte(x, y, x + 1, y)
-                    self.algoritm(x + 1, y)
+                    self.remove_wall(x, y, x + 1, y)
+                    self.dfs_backtracing(x + 1, y)
             elif dir == "S" and not self.grid[y][x].maze_limit["S"]:
                 if not self.grid[y + 1][x].visited:
-                    self.wall_delelte(x, y, x, y + 1)
-                    self.algoritm(x, y + 1)
+                    self.remove_wall(x, y, x, y + 1)
+                    self.dfs_backtracing(x, y + 1)
             elif dir == "W" and not self.grid[y][x].maze_limit["W"]:
                 if not self.grid[y][x - 1].visited:
-                    self.wall_delelte(x, y, x - 1, y)
-                    self.algoritm(x - 1, y)
+                    self.remove_wall(x, y, x - 1, y)
+                    self.dfs_backtracing(x - 1, y)
 
+    def fourty_two(self):
+        y = int(self.height / 2)
+        x = int(self.width / 2)
+#4
+        self.grid[y][x - 1].visited = True
+        self.grid[y][x - 2].visited = True
+        self.grid[y][x - 3].visited = True
 
-if __name__ == "__main__":
-    maze = Maze(height=5, width=5, entry=(0, 0), exit=(3, 2))
-    maze.grid_creator()
-    maze.algoritm(0, 0)
+        self.grid[y][x - 3].visited = True
+        self.grid[y - 1][x - 3].visited = True
+        self.grid[y - 2][x - 3].visited = True
+
+        self.grid[y][x - 1].visited = True
+        self.grid[y + 1][x - 1].visited = True
+        self.grid[y + 2][x - 1].visited = True
+
+#2
+        self.grid[y][x + 1].visited = True
+        self.grid[y][x + 2].visited = True
+        self.grid[y][x + 3].visited = True
+        
+        self.grid[y][x + 3].visited = True
+        self.grid[y - 1][x + 3].visited = True
+        self.grid[y - 2][x + 3].visited = True
+
+        self.grid[y - 2][x + 1].visited = True
+        self.grid[y - 2][x + 2].visited = True
+        self.grid[y - 2][x + 3].visited = True
+
+        self.grid[y][x + 1].visited = True
+        self.grid[y + 1][x + 1].visited = True
+        self.grid[y + 2][x + 1].visited = True
+
+        self.grid[y + 2][x + 1].visited = True
+        self.grid[y + 2][x + 2].visited = True
+        self.grid[y + 2][x + 3].visited = True
+
+    def output_hex(self):
+        binarie = ""
+        output = ""
+        for row in self.grid:
+            for cell in row:
+                binarie = str(cell.direction["N"]) + str(cell.direction["E"]) + str(cell.direction["S"]) + str(cell.direction["W"])
+                output += hex(int(binarie, 2))[2:].upper()
+            output += '\n'
+        output += f"\n{self.entry[0]}, {self.entry[1]}"
+        output += f"\n{self.exit[0]}, {self.exit[1]}"
+        with open("output_maze.txt", "w") as f:
+            f.write(output)

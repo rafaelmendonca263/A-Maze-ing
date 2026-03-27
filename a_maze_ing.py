@@ -1,8 +1,9 @@
-from .parsing.config_parser import 
+from .parsing.config_parser import parser
 
 
 def main():
-    config = parsing.config_parser.main()
+
+    config = parser(open("config.txt", "r"))
     print(config)
 
 
