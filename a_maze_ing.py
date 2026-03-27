@@ -1,12 +1,11 @@
-from .parsing.config_parser import parser
+from parsing.config_parser import parser
 from maze.generator import Maze
 from output.display import display
 
 
 def main():
-    config = parser(open("config.txt", "r"))
-    maze = Maze(height=10, width=10, entry=(2, 7), exit=(9, 9))
-    
+    data = parser()
+    maze = Maze(data["WIDTH"], data["HEIGHT"], data["ENTRY"], data["EXIT"], data["OUTPUT_FILE"], data["PERFECT"])
     display(maze.grid)
 
 

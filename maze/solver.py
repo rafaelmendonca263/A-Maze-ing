@@ -1,8 +1,6 @@
 from parsing.config_parser import ConfigParser
 from collections import deque
-#RAFA PRA TU CRIAR O LABIRINTO ESCREVE NO TERMINAL python3 -m output.display estando no root do projeto
-#Isso ja cria o labirinto perfeito com o 42 no centro, tambem ja fiz a funcao pra 
-# escrever a seed do maze no output_maze.txt que é criado no root
+
 
 def get_neighbors(position, maze):
     x, y = position

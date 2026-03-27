@@ -1,7 +1,5 @@
 import random
-#RAFA PRA TU CRIAR O LABIRINTO ESCREVE NO TERMINAL python3 -m output.display estando no root do projeto
-#Isso ja cria o labirinto perfeito com o 42 no centro, tambem ja fiz a funcao pra 
-# escrever a seed do maze no output_maze.txt que é criado no root
+
 
 class Cell:
     def __init__(self, y, x, y_len, x_len):
@@ -35,15 +33,18 @@ class Cell:
 
 
 class Maze:
-    def __init__(self, height, width, entry=(0, 0), exit=(0, 0)):
+    def __init__(self, height, width, entry, exit, output_file, perfect):
         self.height = height
         self.width = width
         self.entry = entry
         self.exit = exit
+        self.output_file = output_file
+        self.perfect = perfect
 
         self.grid_creator()
         self.fourty_two()
-        self.dfs_backtracing(self.entry[0], self.entry[1])
+        if perfect:
+            self.dfs_backtracing(self.entry[0], self.entry[1])
         self.output_hex()
 
     def grid_creator(self):
@@ -54,8 +55,8 @@ class Maze:
             for x in range(self.width):
                 row.append(Cell(y, x, self.height, self.width))
             grid.append(row)
-        #for row in grid:
-        #    print(row)
+        for row in grid:
+            print(row)
         self.grid = grid
         self.define_entry(self.entry[0], self.entry[1])
         self.define_exit(self.exit[0], self.exit[1])

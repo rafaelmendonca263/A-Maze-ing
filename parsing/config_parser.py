@@ -90,7 +90,7 @@ class ConfigParser():
 
 
 def parser():
-    config_parser = ConfigParser()
+    config_parser = ConfigParser(open("config.txt"))
     config_info = config_parser.load_config()
     if config_info is not None:
         try:
