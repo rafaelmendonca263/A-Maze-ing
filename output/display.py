@@ -1,6 +1,5 @@
 from maze.generator import Maze
 from maze.solver import solve_maze
-from parsing.config_parser import ConfigParser
 
 
 class Display_Maze:

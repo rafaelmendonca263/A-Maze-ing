@@ -1,4 +1,3 @@
-from parsing.config_parser import ConfigParser
 from collections import deque
 
 
@@ -23,7 +22,6 @@ def get_neighbors(position, maze):
 
 
 def solve_maze(maze, config):
-
     entry = config['ENTRY']
     exit = config["EXIT"]
     queue = deque([(entry, [])])

@@ -6,8 +6,13 @@ from maze.solver import solve_maze
 
 def main():
     config = parser()
-    maze = Maze(config["HEIGHT"], config["WIDTH"], config["ENTRY"], config["EXIT"], config["OUTPUT_FILE"], config["PERFECT"])
-    display = Display_Maze(maze, lambda m: solve_maze(m, config))  # passa o dict
+    maze = Maze(config["HEIGHT"],
+                config["WIDTH"],
+                config["ENTRY"],
+                config["EXIT"],
+                config["OUTPUT_FILE"],
+                config["PERFECT"])
+    display = Display_Maze(maze, lambda m: solve_maze(m, config))
     display.display()
 
 

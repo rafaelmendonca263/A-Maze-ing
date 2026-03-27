@@ -45,6 +45,8 @@ class Maze:
         self.fourty_two()
         if perfect:
             self.dfs_backtracing(self.entry[0], self.entry[1])
+        else:
+            pass
         self.output_hex()
 
     def grid_creator(self):
@@ -55,8 +57,6 @@ class Maze:
             for x in range(self.width):
                 row.append(Cell(y, x, self.height, self.width))
             grid.append(row)
-        #for row in grid:
-        #    print(row)
         self.grid = grid
         self.define_entry(self.entry[0], self.entry[1])
         self.define_exit(self.exit[0], self.exit[1])
