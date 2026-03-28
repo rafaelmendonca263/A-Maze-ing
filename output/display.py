@@ -8,10 +8,12 @@ class Display_Maze:
         self.solver = solver
 
     def display(self):
-        path = self.solver(self.maze)
+        # Obtemos o caminho como lista de tuplas (x, y)
+        path_coords = set(self.solver(self.maze))
+
         for row in self.maze.grid:
             print(self.upper_line(row))
-            print(self.middle_line(row, path))
+            print(self.middle_line(row, path_coords))
         print(self.lower_line(self.maze.grid[-1]))
 
     def upper_line(self, row):
@@ -20,20 +22,17 @@ class Display_Maze:
             line += "---+" if cell.direction["N"] else "   +"
         return line
 
-    def middle_line(self, row, path):
-        if not row:
-            raise ValueError("Maze must be provided.")
-
+    def middle_line(self, row, path_coords):
         line = ""
         for cell in row:
             line += "|" if cell.direction["W"] else " "
 
-            if cell in path:
-                symbol = "*"
-            elif cell.entry:
+            if cell.entry:
                 symbol = "E"
             elif cell.exit:
                 symbol = "X"
+            elif (cell.x, cell.y) in path_coords:
+                symbol = "*"
             else:
                 symbol = " "
 

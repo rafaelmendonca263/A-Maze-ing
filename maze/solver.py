@@ -22,18 +22,21 @@ def get_neighbors(position, maze):
 
 
 def solve_maze(maze, config):
-    entry = config['ENTRY']
+    entry = config["ENTRY"]
     exit = config["EXIT"]
-    queue = deque([(entry, [])])
-    visited = set()
-    visited.add(entry)
+
+    queue = deque([(entry, [entry])])
+    visited = set([entry])
+
     while queue:
         current_position, path = queue.popleft()
+
         if current_position == exit:
             return path
-        neighbors = get_neighbors(current_position, maze)
-        for direction, neighbor in neighbors:
+
+        for _, neighbor in get_neighbors(current_position, maze):
             if neighbor not in visited:
                 visited.add(neighbor)
-                queue.append((neighbor, path + [direction]))
-    return None
+                queue.append((neighbor, path + [neighbor]))
+
+    return []
