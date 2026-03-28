@@ -1,5 +1,6 @@
-class ConfigParser():
-    def __init__(self, config_file: str = "config.txt") -> None:
+
+class ConfigParser:
+    def __init__(self, config_file: str) -> None:
         self.config_file = config_file
 
     def clean_line(self, line: str) -> str | None:
@@ -12,95 +13,96 @@ class ConfigParser():
 
     def split_key_value(self, line: str) -> tuple[str, str]:
         if "=" not in line:
-            raise ValueError("Invalid configuration "
-                             "format. Expected 'KEY=VALUE'.")
+            raise ValueError("Invalid configuration format. "
+                             "Expected 'KEY=VALUE'.")
         key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip()
-        return key, value
+        return key.strip(), value.strip()
 
-    def load_config(self, config_file: str = "config.txt") -> dict | None:
+    def load_config(self) -> dict | None:
         try:
-            with open(config_file, "r") as file:
+            with open(self.config_file, "r") as file:
                 config = {}
                 for line in file:
                     cleaned_line = self.clean_line(line)
-                    if cleaned_line is not None:
-                        try:
-                            key, value = self.split_key_value(cleaned_line)
-                            if key in config:
-                                raise ValueError(f"Duplicate key: {key}")
-                            config[key] = value
-                        except (KeyError, ValueError) as e:
-                            print(f"Configuration error: {e}")
-                            return None
+                    if cleaned_line is None:
+                        continue
+
+                    key, value = self.split_key_value(cleaned_line)
+
+                    if key in config:
+                        raise ValueError(f"Duplicate key: {key}")
+
+                    config[key] = value
+
                 return config
+
         except FileNotFoundError:
             print("Configuration file not found.")
             return None
         except Exception as e:
-            print(f"An error occurred while reading the configuration: {e}")
+            print(f"Error reading config: {e}")
             return None
 
-    def Validate_config(self, config: dict) -> dict:
-        validated_config = {}
+    def validate_config(self, config: dict) -> dict:
+        validated = {}
+
         for key, value in config.items():
-            if key is None or key == "":
-                raise KeyError("Invalid value provided.")
+            if key in ["WIDTH", "HEIGHT"]:
+                if not value.isdigit() or int(value) <= 0:
+                    raise ValueError(f"{key} must be a positive integer")
+                validated[key] = int(value)
 
-            elif key == "WIDTH" or key == "HEIGHT":
-                if not value.isdigit():
-                    raise ValueError("Value must be a digit.")
-                if int(value) <= 0:
-                    raise ValueError("Value must be greater than zero.")
-                validated_config[key] = int(value)
-
-            elif key == "ENTRY" or key == "EXIT":
+            elif key in ["ENTRY", "EXIT"]:
                 if not value.replace(",", "").isdigit():
-                    raise ValueError("Value must be a coordenates "
-                                     "(ex: 5,10).")
-                else:
-                    x, y = value.split(",")
-                    x = x.strip()
-                    y = y.strip()
-                    if int(x) < 0 or int(y) < 0:
-                        raise ValueError("Coordinates must be "
-                                         "non-negative.")
-                    validated_config[key] = (int(x), int(y))
+                    raise ValueError(f"{key} must be in format x,y")
+
+                x, y = value.split(",")
+                x = int(x.strip())
+                y = int(y.strip())
+
+                if x < 0 or y < 0:
+                    raise ValueError(f"{key} must be non-negative")
+
+                validated[key] = (x, y)
 
             elif key == "OUTPUT_FILE":
                 if not value.endswith(".txt"):
-                    raise FileNotFoundError("Output file must have "
-                                            "a .txt extension.")
-                validated_config[key] = value
+                    raise ValueError("OUTPUT_FILE must end with .txt")
+                validated[key] = value
+
             elif key == "PERFECT":
                 if value not in ["True", "False"]:
-                    raise ValueError("PERFECT must be either "
-                                     "'True' or 'False'.")
-                if value == "True":
-                    validated_config[key] = True
-                else:
-                    validated_config[key] = False
+                    raise ValueError("PERFECT must be True or False")
+                validated[key] = (value == "True")
 
-        for key in ["WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE"]:
-            if key not in validated_config:
-                raise KeyError(f"Missing required key '{key}' in "
-                               "configuration.")
-        return validated_config
+        required = ["WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE"]
 
+        for key in required:
+            if key not in validated:
+                raise KeyError(f"Missing required key: {key}")
 
-def parser():
-    config_parser = ConfigParser(open("config.txt"))
-    config_info = config_parser.load_config()
-    if config_info is not None:
+        return validated
+
+    def parse(self) -> dict:
+        config = self.load_config()
+
+        if config is None:
+            exit(1)
+
         try:
-            validated_config = config_parser.Validate_config(config_info)
-            return validated_config
-        except (KeyError, ValueError, FileNotFoundError) as e:
+            return self.validate_config(config)
+        except (KeyError, ValueError) as e:
             print(f"Configuration validation error: {e}")
             exit(1)
 
 
 if __name__ == "__main__":
-    validated_config = parser()
-    print(validated_config)
+    import sys
+
+    if len(sys.argv) != 2:
+        print("Usage: python3 config_parser.py <config_file>")
+        exit(1)
+
+    parser = ConfigParser(sys.argv[1])
+    config = parser.parse()
+    print(config)
