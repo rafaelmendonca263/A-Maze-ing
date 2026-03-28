@@ -7,8 +7,11 @@ from maze.solver import solve_maze
 
 
 def main():
-    config = ConfigParser(sys.argv[1]).parse()
-
+    try:
+        config = ConfigParser(sys.argv[1]).parse()
+    except IndexError:
+        print("ERROR: The program has to be executes: 'python3 a_maze_ing.py config.txt'")
+        exit(1)
     maze = Maze(
         config["HEIGHT"],
         config["WIDTH"],
@@ -22,7 +25,6 @@ def main():
         maze,
         lambda m: solve_maze(m, config)
     )
-
     display.display()
 
 

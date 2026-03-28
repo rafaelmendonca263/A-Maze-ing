@@ -46,8 +46,15 @@ class Maze:
         if perfect:
             self.dfs_backtracing(self.entry[0], self.entry[1])
         else:
-            pass
+            self.dfs_backtracing(self.entry[0], self.entry[1], False)
         self.output_hex()
+
+    def close_cell(self, y, x):
+        self.grid[y][x].maze_limit.update({"N": 1, "E": 1, "S": 1, "W": 1})
+        self.grid[y - 1][x].maze_limit["S"] = 1
+        self.grid[y + 1][x].maze_limit["N"] = 1
+        self.grid[y][x + 1].maze_limit["W"] = 1
+        self.grid[y][x - 1].maze_limit["E"] = 1
 
     def grid_creator(self):
         grid = []
@@ -83,9 +90,8 @@ class Maze:
             self.grid[y][x].direction["W"] = 0
             self.grid[ny][nx].direction["E"] = 0
 
-    def dfs_backtracing(self, x, y):
+    def dfs_backtracing(self, x, y, perfect = True):
         self.grid[y][x].visited = True
-
         directions = ["N", "E", "S", "W"]
         while (True):
             if len(directions) == 0:
@@ -96,53 +102,67 @@ class Maze:
                 if not self.grid[y - 1][x].visited:
                     self.remove_wall(x, y, x, y - 1)
                     self.dfs_backtracing(x, y - 1)
+                elif not perfect and random.random() < 0.5:
+                    self.remove_wall(x, y, x, y - 1)
+                    self.dfs_backtracing(x, y - 1)
+
             elif dir == "E" and not self.grid[y][x].maze_limit["E"]:
                 if not self.grid[y][x + 1].visited:
                     self.remove_wall(x, y, x + 1, y)
                     self.dfs_backtracing(x + 1, y)
+                elif not perfect and random.random() < 0.5:
+                    self.remove_wall(x, y, x + 1, y)
+                    self.dfs_backtracing(x + 1, y)
+
             elif dir == "S" and not self.grid[y][x].maze_limit["S"]:
                 if not self.grid[y + 1][x].visited:
                     self.remove_wall(x, y, x, y + 1)
                     self.dfs_backtracing(x, y + 1)
+                elif not perfect and random.random() < 0.5:
+                    self.remove_wall(x, y, x, y + 1)
+                    self.dfs_backtracing(x, y + 1)
+
             elif dir == "W" and not self.grid[y][x].maze_limit["W"]:
                 if not self.grid[y][x - 1].visited:
                     self.remove_wall(x, y, x - 1, y)
                     self.dfs_backtracing(x - 1, y)
-
+                elif not perfect and random.random() < 0.5:
+                    self.remove_wall(x, y, x - 1, y)
+                    self.dfs_backtracing(x - 1, y)
     def fourty_two(self):
         y = int(self.height / 2)
         x = int(self.width / 2)
-        self.grid[y][x - 1].visited = True
-        self.grid[y][x - 2].visited = True
-        self.grid[y][x - 3].visited = True
+        self.close_cell(y, x - 1)
+        self.close_cell(y, x - 2)
+        self.close_cell(y, x - 3)
 
-        self.grid[y][x - 3].visited = True
-        self.grid[y - 1][x - 3].visited = True
-        self.grid[y - 2][x - 3].visited = True
+        self.close_cell(y, x - 3)
+        self.close_cell(y - 1, x - 3)
+        self.close_cell(y - 2, x - 3)
 
-        self.grid[y][x - 1].visited = True
-        self.grid[y + 1][x - 1].visited = True
-        self.grid[y + 2][x - 1].visited = True
+        self.close_cell(y, x - 1)
+        self.close_cell(y + 1, x - 1)
+        self.close_cell(y + 2, x - 1)
 
-        self.grid[y][x + 1].visited = True
-        self.grid[y][x + 2].visited = True
-        self.grid[y][x + 3].visited = True
+        self.close_cell(y, x + 1)
+        self.close_cell(y, x + 2)
+        self.close_cell(y, x + 3)
 
-        self.grid[y][x + 3].visited = True
-        self.grid[y - 1][x + 3].visited = True
-        self.grid[y - 2][x + 3].visited = True
+        self.close_cell(y, x + 3)
+        self.close_cell(y - 1, x + 3)
+        self.close_cell(y - 2, x + 3)
 
-        self.grid[y - 2][x + 1].visited = True
-        self.grid[y - 2][x + 2].visited = True
-        self.grid[y - 2][x + 3].visited = True
+        self.close_cell(y - 2, x + 1)
+        self.close_cell(y - 2, x + 2)
+        self.close_cell(y - 2, x + 3)
 
-        self.grid[y][x + 1].visited = True
-        self.grid[y + 1][x + 1].visited = True
-        self.grid[y + 2][x + 1].visited = True
+        self.close_cell(y, x + 1)
+        self.close_cell(y + 1, x + 1)
+        self.close_cell(y + 2, x + 1)
 
-        self.grid[y + 2][x + 1].visited = True
-        self.grid[y + 2][x + 2].visited = True
-        self.grid[y + 2][x + 3].visited = True
+        self.close_cell(y + 2, x + 1)
+        self.close_cell(y + 2, x + 2)
+        self.close_cell(y + 2, x + 3)
 
     def output_hex(self):
         binarie = ""
