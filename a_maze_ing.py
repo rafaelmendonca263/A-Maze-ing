@@ -2,7 +2,7 @@ from maze.generator import Maze
 import sys
 from parsing.config_parser import ConfigParser
 from output.display import Display_Maze
-from maze.solver import solve_maze
+from maze.solver import solve_maze, write_solution
 import os
 
 def main():
@@ -27,6 +27,7 @@ def main():
         lambda m: solve_maze(m, config)
     )
     display.display()
+    write_solution(maze)
     while(1):
         print("=== A-Maze-ing ===")
         print("1. Re-generate a new maze")
@@ -46,7 +47,6 @@ def main():
             pass
         elif choice == "4":
             exit(0)
-
 
 
 if __name__ == "__main__":

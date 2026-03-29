@@ -72,5 +72,5 @@ def write_solution(maze):
     else:
         solution = "".join(path)
 
-    with open(config["OUTPUT_FILE"], "w") as f:
+    with open(config["OUTPUT_FILE"], "a") as f:
         f.write(solution)
