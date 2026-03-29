@@ -62,7 +62,6 @@ class ConfigParser:
 
                 if x < 0 or y < 0:
                     raise ValueError(f"{key} must be non-negative")
-
                 validated[key] = (x, y)
 
             elif key == "OUTPUT_FILE":
@@ -88,7 +87,6 @@ class ConfigParser:
 
         if config is None:
             exit(1)
-
         try:
             return self.validate_config(config)
         except (KeyError, ValueError) as e:

@@ -26,7 +26,7 @@ def main():
         lambda m: solve_maze(m, config)
     )
     display.display()
-
+    print(maze.paths)
 
 if __name__ == "__main__":
     main()
