@@ -22,7 +22,6 @@ class Display_Maze:
                 x -= 1
 
             path.append((x, y))
-
         return set(path)
 
     def display(self):

@@ -3,7 +3,7 @@ import sys
 from parsing.config_parser import ConfigParser
 from output.display import Display_Maze
 from maze.solver import solve_maze
-
+import os
 
 def main():
     try:
@@ -27,6 +27,25 @@ def main():
         lambda m: solve_maze(m, config)
     )
     display.display()
+    while(1):
+        print("=== A-Maze-ing ===")
+        print("1. Re-generate a new maze")
+        print("2. Show/Hide path from entry to exit")
+        print("3. Rotate maze colors")
+        print("4. Quit")
+        choice = input("Choice? (1-4): ")
+        if not choice in ("1", "2", "3", "4"):
+            os.system("clear")
+            display.display()
+            print("\nERROR: Enter a number between 1 and 4!\n")
+        elif choice == "1":
+            main()
+        elif choice == "2":
+            pass
+        elif choice == "3":
+            pass
+        elif choice == "4":
+            exit(0)
 
 
 

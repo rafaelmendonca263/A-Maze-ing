@@ -38,12 +38,8 @@ def solve_maze(maze, config):
         for direction, neighbor in get_neighbors(current_position, maze):
             if neighbor not in visited:
                 visited.add(neighbor)
-<<<<<<< HEAD
                 queue.append((neighbor, path + [direction]))
 
-=======
-                queue.append((neighbor, path + [neighbor]))
->>>>>>> e78dbf4 (final)
     return []
 
 
