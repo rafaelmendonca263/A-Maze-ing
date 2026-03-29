@@ -40,14 +40,12 @@ class Maze:
         self.exit = exit
         self.output_file = output_file
         self.perfect = perfect
-        self.paths = 0
         self.grid_creator()
         self.fourty_two()
         if perfect:
             self.dfs_backtracing(self.entry[0], self.entry[1])
         else:
             self.dfs_backtracing(self.entry[0], self.entry[1], False)
-            self.verific_imperfect_maze(self.entry[0], self.entry[1])
         self.output_hex()
 
     def close_cell(self, y, x):
@@ -97,45 +95,65 @@ class Maze:
     def dfs_backtracing(self, x, y, perfect=True):
         self.grid[y][x].visited = True
         directions = ["N", "E", "S", "W"]
-        try:
-            while (True):
-                if len(directions) == 0:
-                    return
-                dir = random.choice(directions)
-                directions.remove(dir)
-                if dir == "N" and not self.grid[y][x].maze_limit["N"]:
+
+        probably = 0.03
+        if self.height < 15 or self.width < 15:
+            probably =0.15
+        while (True):
+            if len(directions) == 0:
+                return
+            dir = random.choice(directions)
+            directions.remove(dir)
+            if dir == "N" and not self.grid[y][x].maze_limit["N"]:
+                if not perfect:
+                    if random.random() < probably:
+                        self.remove_wall(x, y, x, y - 1)
                     if not self.grid[y - 1][x].visited:
+                        self.dfs_backtracing(x, y - 1, False)
                         self.remove_wall(x, y, x, y - 1)
-                        self.dfs_backtracing(x, y - 1)
-                    elif not perfect and random.random() < 0.09:
-                        self.remove_wall(x, y, x, y - 1)
-                        self.dfs_backtracing(x, y - 1)
 
-                elif dir == "E" and not self.grid[y][x].maze_limit["E"]:
+                elif not self.grid[y - 1][x].visited:
+                    self.remove_wall(x, y, x, y - 1)
+                    self.dfs_backtracing(x, y - 1)
+
+
+            elif dir == "E" and not self.grid[y][x].maze_limit["E"]:
+                if not perfect:
+                    if random.random() < probably:
+                        self.remove_wall(x, y, x + 1, y)
                     if not self.grid[y][x + 1].visited:
+                        self.dfs_backtracing(x + 1, y, False)
                         self.remove_wall(x, y, x + 1, y)
-                        self.dfs_backtracing(x + 1, y)
-                    elif not perfect and random.random() < 0.09:
-                        self.remove_wall(x, y, x + 1, y)
-                        self.dfs_backtracing(x + 1, y)
 
-                elif dir == "S" and not self.grid[y][x].maze_limit["S"]:
+                elif not self.grid[y][x + 1].visited:
+                    self.remove_wall(x, y, x + 1, y)
+                    self.dfs_backtracing(x + 1, y)
+
+
+            elif dir == "S" and not self.grid[y][x].maze_limit["S"]:
+                if not perfect:
+                    if random.random() < probably:
+                        self.remove_wall(x, y, x, y + 1)
                     if not self.grid[y + 1][x].visited:
+                        self.dfs_backtracing(x, y + 1, False)
                         self.remove_wall(x, y, x, y + 1)
-                        self.dfs_backtracing(x, y + 1)
-                    elif not perfect and random.random() < 0.09:
-                        self.remove_wall(x, y, x, y + 1)
-                        self.dfs_backtracing(x, y + 1)
 
-                elif dir == "W" and not self.grid[y][x].maze_limit["W"]:
+                elif not self.grid[y + 1][x].visited:
+                    self.remove_wall(x, y, x, y + 1)
+                    self.dfs_backtracing(x, y + 1)
+
+
+            elif dir == "W" and not self.grid[y][x].maze_limit["W"]:
+                if not perfect:
+                    if random.random() < probably:
+                        self.remove_wall(x, y, x - 1, y)
                     if not self.grid[y][x - 1].visited:
+                        self.dfs_backtracing(x - 1, y, False)
                         self.remove_wall(x, y, x - 1, y)
-                        self.dfs_backtracing(x - 1, y)
-                    elif not perfect and random.random() < 0.09:
-                        self.remove_wall(x, y, x - 1, y)
-                        self.dfs_backtracing(x - 1, y)
-        except RecursionError:
-            pass
+
+                elif not self.grid[y][x - 1].visited:
+                    self.remove_wall(x, y, x - 1, y)
+                    self.dfs_backtracing(x - 1, y)
 
     def fourty_two(self):
         y = int(self.height / 2)
@@ -188,56 +206,3 @@ class Maze:
         output += f"\n{self.exit[0]}, {self.exit[1]}\n"
         with open("output_maze.txt", "w") as f:
             f.write(output)
-
-    def verific_imperfect_maze(self, x, y):
-        for row in self.grid:
-            for cell in row:
-                cell.visited = False
-
-        if not self.grid[y][x].direction["N"]:
-            self.solve_maze(x, y - 1)
-        for row in self.grid:
-            for cell in row:
-                cell.visited = False
-
-        if not self.grid[y][x].direction["E"]:
-            self.solve_maze(x + 1, y)
-        for row in self.grid:
-            for cell in row:
-                cell.visited = False
-
-        if not self.grid[y][x].direction["S"]:
-            self.solve_maze(x, y + 1)
-        for row in self.grid:
-            for cell in row:
-                cell.visited = False
-
-        if not self.grid[y][x].direction["W"]:
-            self.solve_maze(x - 1, y)
-
-    def solve_maze(self, x, y):
-        directions = ["N", "E", "S", "W"]
-        self.grid[y][x].visited = True
-        while (True):
-            if len(directions) == 0:
-                return
-            dir = random.choice(directions)
-            directions.remove(dir)
-            if self.grid[y][x].exit:
-                self.paths += 1
-                return
-            if dir == "N" and not self.grid[y][x].direction["N"] and not self.grid[y][x].entry:
-                if not self.grid[y - 1][x].visited:
-                    self.solve_maze(x, y - 1)
-
-            elif dir == "E" and not self.grid[y][x].direction["E"] and not self.grid[y][x].entry:
-                if not self.grid[y][x + 1].visited:
-                    self.solve_maze(x + 1, y)
-
-            elif dir == "S" and not self.grid[y][x].direction["S"] and not self.grid[y][x].entry:
-                if not self.grid[y + 1][x].visited:
-                    self.solve_maze(x, y + 1)
-
-            elif dir == "W" and not self.grid[y][x].direction["W"] and not self.grid[y][x].entry:
-                if not self.grid[y][x - 1].visited:
-                    self.solve_maze(x - 1, y)
