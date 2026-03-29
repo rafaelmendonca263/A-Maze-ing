@@ -8,14 +8,13 @@ class Cell:
                      "E": 1,
                      "S": 1,
                      "W": 1}
-        self.x = x
-        self.y = y
         self.maze_limit = {
                      "N": 0,
                      "E": 0,
                      "S": 0,
                      "W": 0}
-
+        self.x = x
+        self.y = y
         self.visited = False
         self.entry = False
         self.exit = False
@@ -98,7 +97,7 @@ class Maze:
 
         probably = 0.03
         if self.height < 15 or self.width < 15:
-            probably =0.15
+            probably = 0.15
         while (True):
             if len(directions) == 0:
                 return
@@ -116,7 +115,6 @@ class Maze:
                     self.remove_wall(x, y, x, y - 1)
                     self.dfs_backtracing(x, y - 1)
 
-
             elif dir == "E" and not self.grid[y][x].maze_limit["E"]:
                 if not perfect:
                     if random.random() < probably:
@@ -129,7 +127,6 @@ class Maze:
                     self.remove_wall(x, y, x + 1, y)
                     self.dfs_backtracing(x + 1, y)
 
-
             elif dir == "S" and not self.grid[y][x].maze_limit["S"]:
                 if not perfect:
                     if random.random() < probably:
@@ -141,7 +138,6 @@ class Maze:
                 elif not self.grid[y + 1][x].visited:
                     self.remove_wall(x, y, x, y + 1)
                     self.dfs_backtracing(x, y + 1)
-
 
             elif dir == "W" and not self.grid[y][x].maze_limit["W"]:
                 if not perfect:

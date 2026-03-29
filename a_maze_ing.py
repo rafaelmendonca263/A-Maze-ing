@@ -1,9 +1,10 @@
-from maze.generator import Maze
-import sys
 from parsing.config_parser import ConfigParser
-from output.display import Display_Maze
+from maze.generator import Maze
 from maze.solver import solve_maze, write_solution
+from output.display import Display_Maze
+import sys
 import os
+
 
 def main():
     try:
