@@ -1,4 +1,5 @@
 from collections import deque
+from parsing.config_parser import ConfigParser
 
 
 def get_neighbors(position, maze):
@@ -25,7 +26,7 @@ def solve_maze(maze, config):
     entry = config["ENTRY"]
     exit = config["EXIT"]
 
-    queue = deque([(entry, [entry])])
+    queue = deque([(entry, [])])
     visited = set([entry])
 
     while queue:
@@ -34,9 +35,42 @@ def solve_maze(maze, config):
         if current_position == exit:
             return path
 
-        for _, neighbor in get_neighbors(current_position, maze):
+        for direction, neighbor in get_neighbors(current_position, maze):
             if neighbor not in visited:
                 visited.add(neighbor)
-                queue.append((neighbor, path + [neighbor]))
+                queue.append((neighbor, path + [direction]))
 
     return []
+
+
+def build_path_coords(self, directions):
+    x, y = self.maze.entry
+    path = [(x, y)]
+
+    for d in directions:
+        if d == "N":
+            y -= 1
+        elif d == "S":
+            y += 1
+        elif d == "E":
+            x += 1
+        elif d == "W":
+            x -= 1
+
+        path.append((x, y))
+
+    return set(path)
+
+
+def write_solution(maze):
+    config = ConfigParser("config.txt").parse()
+
+    path = solve_maze(maze, config)
+
+    if not path:
+        solution = ""
+    else:
+        solution = "".join(path)
+
+    with open(config["OUTPUT_FILE"], "w") as f:
+        f.write(solution)

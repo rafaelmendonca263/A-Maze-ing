@@ -51,7 +51,7 @@ class Maze:
         self.output_hex()
 
     def close_cell(self, y, x):
-        if self.grid[y][x].entry or self.grid[y][x].exit :
+        if self.grid[y][x].entry or self.grid[y][x].exit:
             print("Error: The coordinades of entry and"
                   " exit cannot be in a closed cell.")
             exit(1)
@@ -94,7 +94,7 @@ class Maze:
             self.grid[y][x].direction["W"] = 0
             self.grid[ny][nx].direction["E"] = 0
 
-    def dfs_backtracing(self, x, y, perfect = True):
+    def dfs_backtracing(self, x, y, perfect=True):
         self.grid[y][x].visited = True
         directions = ["N", "E", "S", "W"]
         try:

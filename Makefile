@@ -1,19 +1,30 @@
-# Variáveis
 PYTHON = python3
-MAIN = a_maze_ing.py
-CLEAN_FILES = $(shell find . -name "*.pyc")
+VENV = venv
+PIP = $(VENV)/bin/pip
+PY = $(VENV)/bin/python
 
-# Target padrão
-all: run
+install:
+	$(PYTHON) -m venv $(VENV)
+	$(PIP) install --upgrade pip
+	$(PIP) install flake8 mypy
 
-# Executa o programa
 run:
-	$(PYTHON) $(MAIN)
+	$(PY) a_maze_ing.py config.txt
 
-# Limpa ficheiros binários e outputs
+debug:
+	$(PY) -m pdb a_maze_ing.py config.txt
+
 clean:
-	rm -f $(CLEAN_FILES)
-	rm -f output_maze.txt
+	find . -type d -name "__pycache__" -exec rm -rf {} +
+	find . -type d -name ".mypy_cache" -exec rm -rf {} +
+	find . -type f -name "*.pyc" -delete
 
-# Regras opcionais para debugging
-.PHONY: all run clean
+lint:
+	$(VENV)/bin/flake8 .
+	$(VENV)/bin/mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+
+lint-strict:
+	$(VENV)/bin/flake8 .
+	$(VENV)/bin/mypy . --strict
+
+.PHONY: install run debug clean lint lint-strict

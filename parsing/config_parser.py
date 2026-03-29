@@ -51,6 +51,16 @@ class ConfigParser:
                 if not value.isdigit() or int(value) <= 0:
                     raise ValueError(f"{key} must be a positive integer")
                 validated[key] = int(value)
+                if key == "WIDTH" and validated[key] > 45:
+                    raise ValueError("WIDTH must be less than or equal to 45")
+                if key == "WIDTH" and validated[key] < 8:
+                    raise ValueError("WIDTH must be a positive integer "
+                                     "greater than or equal to 8")
+                if key == "HEIGHT" and validated[key] < 9:
+                    raise ValueError("HEIGHT must be a positive integer "
+                                     "greater than or equal to 9")
+                if key == "HEIGHT" and validated[key] > 45:
+                    raise ValueError("HEIGHT must be less than or equal to 45")
 
             elif key in ["ENTRY", "EXIT"]:
                 if not value.replace(",", "").isdigit():
@@ -82,13 +92,30 @@ class ConfigParser:
 
         return validated
 
+    def parser_entry_exit(self, config: dict) -> bool:
+        entry = config["ENTRY"]
+        exit = config["EXIT"]
+        width = config["WIDTH"]
+        height = config["HEIGHT"]
+
+        if not (0 <= entry[0] < width and 0 <= entry[1] < height):
+            raise ValueError("ENTRY coordinates must be within"
+                             " maze dimensions")
+
+        if not (0 <= exit[0] < width and 0 <= exit[1] < height):
+            raise ValueError("EXIT coordinates must be within maze dimensions")
+
+        return True
+
     def parse(self) -> dict:
         config = self.load_config()
 
         if config is None:
             exit(1)
         try:
-            return self.validate_config(config)
+            validated_config = self.validate_config(config)
+            self.parser_entry_exit(validated_config)
+            return validated_config
         except (KeyError, ValueError) as e:
             print(f"Configuration validation error: {e}")
             exit(1)

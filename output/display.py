@@ -7,9 +7,27 @@ class Display_Maze:
         self.maze = maze
         self.solver = solver
 
+    def build_path_coords(self, directions):
+        x, y = self.maze.entry
+        path = [(x, y)]
+
+        for d in directions:
+            if d == "N":
+                y -= 1
+            elif d == "S":
+                y += 1
+            elif d == "E":
+                x += 1
+            elif d == "W":
+                x -= 1
+
+            path.append((x, y))
+
+        return set(path)
+
     def display(self):
-        # Obtemos o caminho como lista de tuplas (x, y)
-        path_coords = set(self.solver(self.maze))
+        directions = self.solver(self.maze)
+        path_coords = self.build_path_coords(directions)
 
         for row in self.maze.grid:
             print(self.upper_line(row))
