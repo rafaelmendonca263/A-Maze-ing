@@ -1,13 +1,25 @@
+from collections.abc import Callable
+from parsing.config_parser import ConfigParser
 from maze.generator import Maze
 from maze.solver import solve_maze
+from maze.generator import Cell
+
+
+def solve_wrapper(maze: Maze) -> list[str]:
+    config = ConfigParser("config.txt").parse()
+    return solve_maze(maze, config)
 
 
 class Display_Maze:
-    def __init__(self, maze: Maze, solver=solve_maze) -> None:
+    def __init__(
+        self,
+        maze: Maze,
+        solver: Callable[[Maze], list[str]] = solve_wrapper
+    ) -> None:
         self.maze = maze
         self.solver = solver
 
-    def build_path_coords(self, directions):
+    def build_path_coords(self, directions: list[str]) -> set[tuple[int, int]]:
         x, y = self.maze.entry
         path = [(x, y)]
 
@@ -24,7 +36,7 @@ class Display_Maze:
             path.append((x, y))
         return set(path)
 
-    def display(self):
+    def display(self) -> None:
         directions = self.solver(self.maze)
         path_coords = self.build_path_coords(directions)
 
@@ -33,13 +45,14 @@ class Display_Maze:
             print(self.middle_line(row, path_coords))
         print(self.lower_line(self.maze.grid[-1]))
 
-    def upper_line(self, row):
+    def upper_line(self, row: list["Cell"]) -> str:
         line = "+"
         for cell in row:
             line += "---+" if cell.direction["N"] else "   +"
         return line
 
-    def middle_line(self, row, path_coords):
+    def middle_line(self, row: list["Cell"],
+                    path_coords: set[tuple[int, int]]) -> str:
         line = ""
         for cell in row:
             line += "|" if cell.direction["W"] else " "
@@ -58,7 +71,7 @@ class Display_Maze:
         line += "|" if row[-1].direction["E"] else " "
         return line
 
-    def lower_line(self, row):
+    def lower_line(self, row: list["Cell"]) -> str:
         line = "+"
         for cell in row:
             line += "---+" if cell.direction["S"] else "   +"

@@ -5,7 +5,8 @@ from output.display import Display_Maze
 from maze.solver import solve_maze, write_solution
 import os
 
-def main():
+
+def main() -> None:
     try:
         config_parser = ConfigParser(sys.argv[1])
         config = config_parser.parse()
@@ -28,14 +29,14 @@ def main():
     )
     display.display()
     write_solution(maze)
-    while(1):
+    while (1):
         print("=== A-Maze-ing ===")
         print("1. Re-generate a new maze")
         print("2. Show/Hide path from entry to exit")
         print("3. Rotate maze colors")
         print("4. Quit")
         choice = input("Choice? (1-4): ")
-        if not choice in ("1", "2", "3", "4"):
+        if choice not in ("1", "2", "3", "4"):
             os.system("clear")
             display.display()
             print("\nERROR: Enter a number between 1 and 4!\n")

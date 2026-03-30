@@ -2,7 +2,7 @@ import random
 
 
 class Cell:
-    def __init__(self, y, x, y_len, x_len):
+    def __init__(self, y: int, x: int, y_len: int, x_len: int) -> None:
         self.direction = {
                      "N": 1,
                      "E": 1,
@@ -28,12 +28,14 @@ class Cell:
         if x == x_len - 1:
             self.maze_limit["E"] = 1
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"C({self.x},{self.y})"
 
 
 class Maze:
-    def __init__(self, height, width, entry, exit, output_file, perfect):
+    def __init__(self, height: int, width: int, entry: tuple[int, int],
+                 exit: tuple[int, int], output_file: str,
+                 perfect: bool) -> None:
         self.height = height
         self.width = width
         self.entry = entry
@@ -48,7 +50,7 @@ class Maze:
             self.dfs_backtracing(self.entry[0], self.entry[1], False)
         self.output_hex()
 
-    def close_cell(self, y, x):
+    def close_cell(self, y: int, x: int) -> None:
         if self.grid[y][x].entry or self.grid[y][x].exit:
             print("Error: The coordinades of entry and"
                   " exit cannot be in a closed cell.")
@@ -59,7 +61,7 @@ class Maze:
         self.grid[y][x + 1].maze_limit["W"] = 1
         self.grid[y][x - 1].maze_limit["E"] = 1
 
-    def grid_creator(self):
+    def grid_creator(self) -> list[list[Cell]]:
         grid = []
         for y in range(self.height):
             row = []
@@ -71,14 +73,14 @@ class Maze:
         self.define_exit(self.exit[0], self.exit[1])
         return grid
 
-    def define_entry(self, x, y):
+    def define_entry(self, x: int, y: int) -> None:
         self.grid[y][x].entry = True
         self.grid[y][x].visited = True
 
-    def define_exit(self, x, y):
+    def define_exit(self, x: int, y: int) -> None:
         self.grid[y][x].exit = True
 
-    def remove_wall(self, x, y, nx, ny):
+    def remove_wall(self, x: int, y: int, nx: int, ny: int) -> None:
         if x == nx and y > ny:
             self.grid[y][x].direction["N"] = 0
             self.grid[ny][nx].direction["S"] = 0
@@ -92,13 +94,13 @@ class Maze:
             self.grid[y][x].direction["W"] = 0
             self.grid[ny][nx].direction["E"] = 0
 
-    def dfs_backtracing(self, x, y, perfect=True):
+    def dfs_backtracing(self, x: int, y: int, perfect: bool = True) -> None:
         self.grid[y][x].visited = True
         directions = ["N", "E", "S", "W"]
 
         probably = 0.03
         if self.height < 15 or self.width < 15:
-            probably =0.15
+            probably = 0.15
         while (True):
             if len(directions) == 0:
                 return
@@ -116,7 +118,6 @@ class Maze:
                     self.remove_wall(x, y, x, y - 1)
                     self.dfs_backtracing(x, y - 1)
 
-
             elif dir == "E" and not self.grid[y][x].maze_limit["E"]:
                 if not perfect:
                     if random.random() < probably:
@@ -128,7 +129,6 @@ class Maze:
                 elif not self.grid[y][x + 1].visited:
                     self.remove_wall(x, y, x + 1, y)
                     self.dfs_backtracing(x + 1, y)
-
 
             elif dir == "S" and not self.grid[y][x].maze_limit["S"]:
                 if not perfect:
@@ -142,7 +142,6 @@ class Maze:
                     self.remove_wall(x, y, x, y + 1)
                     self.dfs_backtracing(x, y + 1)
 
-
             elif dir == "W" and not self.grid[y][x].maze_limit["W"]:
                 if not perfect:
                     if random.random() < probably:
@@ -155,7 +154,7 @@ class Maze:
                     self.remove_wall(x, y, x - 1, y)
                     self.dfs_backtracing(x - 1, y)
 
-    def fourty_two(self):
+    def fourty_two(self) -> None:
         y = int(self.height / 2)
         x = int(self.width / 2)
         self.close_cell(y, x - 1)
@@ -190,7 +189,7 @@ class Maze:
         self.close_cell(y + 2, x + 2)
         self.close_cell(y + 2, x + 3)
 
-    def output_hex(self):
+    def output_hex(self) -> None:
         binarie = ""
         output = ""
         for row in self.grid:

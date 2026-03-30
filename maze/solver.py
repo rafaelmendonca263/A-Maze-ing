@@ -1,8 +1,11 @@
 from collections import deque
+from typing import Deque
+from maze.generator import Maze
 from parsing.config_parser import ConfigParser
 
 
-def get_neighbors(position, maze):
+def get_neighbors(position: tuple[int, int],
+                  maze: Maze) -> list[tuple[str, tuple[int, int]]]:
     x, y = position
     cell = maze.grid[y][x]
     directions = []
@@ -22,11 +25,13 @@ def get_neighbors(position, maze):
     return valid_neighbors
 
 
-def solve_maze(maze, config):
+def solve_maze(maze: Maze, config: dict) -> list[str]:
     entry = config["ENTRY"]
     exit = config["EXIT"]
 
-    queue = deque([(entry, [])])
+    queue: Deque[tuple[tuple[int, int], list[str]]] = deque()
+    queue.append((entry, []))
+
     visited = set([entry])
 
     while queue:
@@ -43,8 +48,11 @@ def solve_maze(maze, config):
     return []
 
 
-def build_path_coords(self, directions):
-    x, y = self.maze.entry
+def build_path_coords(
+    entry: tuple[int, int],
+    directions: list[str]
+) -> set[tuple[int, int]]:
+    x, y = entry
     path = [(x, y)]
 
     for d in directions:
@@ -62,7 +70,7 @@ def build_path_coords(self, directions):
     return set(path)
 
 
-def write_solution(maze):
+def write_solution(maze: Maze) -> None:
     config = ConfigParser("config.txt").parse()
 
     path = solve_maze(maze, config)
