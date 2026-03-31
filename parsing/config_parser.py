@@ -18,7 +18,7 @@ class ConfigParser:
         key, value = line.split("=", 1)
         return key.strip(), value.strip()
 
-    def load_config(self) -> dict | None:
+    def load_config(self) -> dict[str, str] | None:
         try:
             with open(self.config_file, "r") as file:
                 config = {}
@@ -43,54 +43,56 @@ class ConfigParser:
             print(f"Error reading config: {e}")
             return None
 
-    def validate_config(self, config: dict) -> dict:
-        validated = {}
+    def validate_config(
+        self,
+        config: dict[str, str]
+    ) -> dict[str, int | tuple[int, int] | str | bool]:
+        validated: dict[str, int | tuple[int, int] | str | bool] = {}
 
         for key, value in config.items():
             if key in ["WIDTH", "HEIGHT"]:
                 if not value.isdigit() or int(value) <= 0:
                     raise ValueError(f"{key} must be a positive integer")
-                validated[key] = int(value)
-                if key == "WIDTH" and validated[key] > 45:
-                    raise ValueError("WIDTH must be less than or equal to 45")
-                if key == "WIDTH" and validated[key] < 8:
-                    raise ValueError("WIDTH must be a positive integer "
-                                     "greater than or equal to 8")
-                if key == "HEIGHT" and validated[key] < 9:
-                    raise ValueError("HEIGHT must be a positive integer "
-                                     "greater than or equal to 9")
-                if key == "HEIGHT" and validated[key] > 45:
-                    raise ValueError("HEIGHT must be less than or equal to 45")
+                num: int = int(value)  # <-- tipagem explícita
+                if key == "WIDTH":
+                    if num > 45:
+                        raise ValueError("WIDTH must be less than or equal to 45")
+                    if num < 8:
+                        raise ValueError("WIDTH must be greater than or equal to 8")
+                elif key == "HEIGHT":
+                    if num < 9:
+                        raise ValueError("HEIGHT must be greater than or equal to 9")
+                    if num > 45:
+                        raise ValueError("HEIGHT must be less than or equal to 45")
+                validated[key] = num
 
             elif key in ["ENTRY", "EXIT"]:
-                if not value.replace(",", "").isdigit():
-                    raise ValueError(f"{key} must be in format x,y")
-
-                x, y = value.split(",")
-                x = int(x.strip())
-                y = int(y.strip())
-
+                parts: list[str] = value.split(",")
+                if len(parts) != 2 or not all(p.strip().isdigit() for p in parts):
+                    raise ValueError(f"{key} must be in format x,y with integers")
+                x: int = int(parts[0].strip())
+                y: int = int(parts[1].strip())
                 if x < 0 or y < 0:
                     raise ValueError(f"{key} must be non-negative")
-                validated[key] = (x, y)
+                validated[key] = (x, y)  # <-- tuple[int,int] agora compatível
 
             elif key == "OUTPUT_FILE":
                 if not value.endswith(".txt"):
                     raise ValueError("OUTPUT_FILE must end with .txt")
-                validated[key] = value
+                validated[key] = value  # str
 
             elif key == "PERFECT":
                 if value not in ["True", "False"]:
                     raise ValueError("PERFECT must be True or False")
-                validated[key] = (value == "True")
+                validated[key] = value == "True"  # bool
 
         required = ["WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE"]
-
         for key in required:
             if key not in validated:
                 raise KeyError(f"Missing required key: {key}")
 
         return validated
+
 
     def parser_entry_exit(self, config: dict) -> bool:
         entry = config["ENTRY"]
