@@ -53,7 +53,7 @@ class ConfigParser:
             if key in ["WIDTH", "HEIGHT"]:
                 if not value.isdigit() or int(value) <= 0:
                     raise ValueError(f"{key} must be a positive integer")
-                num: int = int(value)  # <-- tipagem explícita
+                num: int = int(value)
                 if key == "WIDTH":
                     if num > 45:
                         raise ValueError("WIDTH must be less than or equal to 45")
@@ -69,12 +69,13 @@ class ConfigParser:
             elif key in ["ENTRY", "EXIT"]:
                 parts: list[str] = value.split(",")
                 if len(parts) != 2 or not all(p.strip().isdigit() for p in parts):
-                    raise ValueError(f"{key} must be in format x,y with integers")
+                    raise ValueError(f"{key} must be in "
+                                     "format x,y with integers")
                 x: int = int(parts[0].strip())
                 y: int = int(parts[1].strip())
                 if x < 0 or y < 0:
                     raise ValueError(f"{key} must be non-negative")
-                validated[key] = (x, y)  # <-- tuple[int,int] agora compatível
+                validated[key] = (x, y)
 
             elif key == "OUTPUT_FILE":
                 if not value.endswith(".txt"):
@@ -92,7 +93,6 @@ class ConfigParser:
                 raise KeyError(f"Missing required key: {key}")
 
         return validated
-
 
     def parser_entry_exit(self, config: dict) -> bool:
         entry = config["ENTRY"]
@@ -114,13 +114,16 @@ class ConfigParser:
         if config is None:
             exit(1)
 
-        if config["ENTRY"] == config["EXIT"]:
-            print("Error: The coordinades of entry and exit cannot be equal!")
-            exit(1)
         try:
             validated_config = self.validate_config(config)
+
+            if validated_config["ENTRY"] == validated_config["EXIT"]:
+                print("Error: ENTRY and EXIT cannot be equal!")
+                exit(1)
+
             self.parser_entry_exit(validated_config)
             return validated_config
+
         except (KeyError, ValueError) as e:
             print(f"Configuration validation error: {e}")
             exit(1)
