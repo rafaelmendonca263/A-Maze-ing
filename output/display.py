@@ -36,13 +36,13 @@ class Display_Maze:
             path.append((x, y))
         return set(path)
 
-    def display(self, show_path: bool = False) -> None:
+    def display(self, show_path: bool = False, change_color: bool = False) -> None:
         directions = self.solver(self.maze)
         path_coords = self.build_path_coords(directions)
 
         for row in self.maze.grid:
             print(self.upper_line(row))
-            print(self.middle_line(row, path_coords, show_path))
+            print(self.middle_line(row, path_coords, show_path, change_color))
         print(self.lower_line(self.maze.grid[-1]))
 
     def upper_line(self, row: list["Cell"]) -> str:
@@ -52,26 +52,35 @@ class Display_Maze:
         return line
 
     def middle_line(self, row: list["Cell"],
-                    path_coords: set[tuple[int, int]], show_path: bool = False) -> str:
+                    path_coords: set[tuple[int, int]], show_path: bool = False, change_color: bool = False) -> str:
         RED = "\033[31m"
         GREEN = "\033[32m"
-        ORANGE = "\033[33m"
+        ORANGE = "\033[43m"
         BLUE = "\033[44m"
         PURPLE = "\033[45m"
         CIANE = "\033[36m"
         RESET = "\033[0m"
+        entry = f"{GREEN}E{RESET}"
+        exit = f"{RED}X{RESET}"
+        path = f"{BLUE} {RESET}"
+        cell_close = f"{PURPLE} {RESET}"
 
+        if change_color:
+            entry = f"{CIANE}E{RESET}"
+            exit = f"{GREEN}X{RESET}"
+            path = f"{PURPLE} {RESET}"
+            cell_close = f"{ORANGE} {RESET}"
         line = ""
         for cell in row:
             line += "|" if cell.direction["W"] else " "
             if cell.entry:
-                symbol = f"{GREEN}E{RESET}"
+                symbol = entry
             elif cell.exit:
-                symbol = f"{RED}X{RESET}"
+                symbol = exit
             elif (cell.x, cell.y) in path_coords and show_path:
-                symbol = f"{BLUE} {RESET}"
+                symbol = path
             elif cell.closed:
-                symbol = f"{PURPLE} {RESET}"
+                symbol = cell_close
             else:
                 symbol = " "
 
