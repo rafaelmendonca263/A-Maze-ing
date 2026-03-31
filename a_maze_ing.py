@@ -46,14 +46,15 @@ def main(color: bool = False):
             main(color)
         elif choice == "2":
             if not color and show_hide % 2 != 0:
-                display.display()
+                
+                display.display(False, color)
             elif color and show_hide % 2 != 0:
                 display.display(False, color)
             else:
                 if color:
                     display.display(True, color)
                 else:
-                    display.display(True)
+                    display.display(True, color)
             show_hide += 1
         elif choice == "3":
             if not color:
