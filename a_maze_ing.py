@@ -6,7 +6,7 @@ import sys
 import os
 
 
-def main():
+def main(color: bool = False):
     try:
         config_parser = ConfigParser(sys.argv[1])
         config = config_parser.parse()
@@ -27,10 +27,10 @@ def main():
         maze,
         lambda m: solve_maze(m, config)
     )
-    display.display()
+
+    display.display(False, color)
     write_solution(maze)
     show_hide = 2
-    color = False
     while (1):
         print("=== A-Maze-ing ===")
         print("1. Re-generate a new maze")
@@ -43,7 +43,7 @@ def main():
             display.display()
             print("\nERROR: Enter a number between 1 and 4!\n")
         elif choice == "1":
-            main()
+            main(color)
         elif choice == "2":
             if not color and show_hide % 2 != 0:
                 display.display()
