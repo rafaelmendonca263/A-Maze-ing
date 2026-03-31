@@ -31,6 +31,7 @@ def main(color: bool = False) -> None:
     display.display(False, color)
     write_solution(maze)
     show_hide = 2
+    path = True
     while (1):
         print("=== A-Maze-ing ===")
         print("1. Re-generate a new maze")
@@ -45,14 +46,18 @@ def main(color: bool = False) -> None:
         elif choice == "1":
             main(color)
         elif choice == "2":
-            if show_hide % 2 != 0 and  not color:
+            if show_hide % 2 != 0 and not color:
                 display.display(False, color)
-            elif show_hide % 2 != 0 and  color:
+                path = False
+            elif show_hide % 2 != 0 and color:
+                path = False
                 display.display(False, color)
             else:
                 if color:
+                    path = True
                     display.display(True, color)
                 else:
+                    path = True
                     display.display(True, color)
             show_hide += 1
         elif choice == "3":
@@ -60,7 +65,7 @@ def main(color: bool = False) -> None:
                 color = True
             elif color:
                 color = False
-            display.display(False, color)
+            display.display(path, color)
         elif choice == "4":
             exit(0)
 
