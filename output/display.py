@@ -36,13 +36,13 @@ class Display_Maze:
             path.append((x, y))
         return set(path)
 
-    def display(self) -> None:
+    def display(self, show_path: bool = False) -> None:
         directions = self.solver(self.maze)
         path_coords = self.build_path_coords(directions)
 
         for row in self.maze.grid:
             print(self.upper_line(row))
-            print(self.middle_line(row, path_coords))
+            print(self.middle_line(row, path_coords, show_path))
         print(self.lower_line(self.maze.grid[-1]))
 
     def upper_line(self, row: list["Cell"]) -> str:
@@ -52,7 +52,7 @@ class Display_Maze:
         return line
 
     def middle_line(self, row: list["Cell"],
-                    path_coords: set[tuple[int, int]]) -> str:
+                    path_coords: set[tuple[int, int]], show_path: bool = False) -> str:
         RED = "\033[31m"
         GREEN = "\033[32m"
         ORANGE = "\033[33m"
@@ -64,12 +64,11 @@ class Display_Maze:
         line = ""
         for cell in row:
             line += "|" if cell.direction["W"] else " "
-
             if cell.entry:
                 symbol = f"{GREEN}E{RESET}"
             elif cell.exit:
                 symbol = f"{RED}X{RESET}"
-            elif (cell.x, cell.y) in path_coords:
+            elif (cell.x, cell.y) in path_coords and show_path:
                 symbol = f"{BLUE} {RESET}"
             elif cell.closed:
                 symbol = f"{PURPLE} {RESET}"

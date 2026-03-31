@@ -57,10 +57,10 @@ class ConfigParser:
                 if key == "WIDTH":
                     if num > 45:
                         raise ValueError("WIDTH must be less than or equal to 45")
-                    if num < 8:
+                    if num < 9:
                         raise ValueError("WIDTH must be greater than or equal to 8")
                 elif key == "HEIGHT":
-                    if num < 9:
+                    if num < 8:
                         raise ValueError("HEIGHT must be greater than or equal to 9")
                     if num > 45:
                         raise ValueError("HEIGHT must be less than or equal to 45")
@@ -111,8 +111,11 @@ class ConfigParser:
 
     def parse(self) -> dict:
         config = self.load_config()
-
         if config is None:
+            exit(1)
+
+        if config["ENTRY"] == config["EXIT"]:
+            print("Error: The coordinades of entry and exit cannot be equal!")
             exit(1)
         try:
             validated_config = self.validate_config(config)
