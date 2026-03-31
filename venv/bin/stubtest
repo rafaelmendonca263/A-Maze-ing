@@ -1,4 +1,4 @@
-#!/home/danilo/gitzin/A-Maze-ing/venv/bin/python3
+#!/root/42_new/Common_Core/Milestone_2/A-Maze-ing/venv/bin/python
 import sys
 from mypy.stubtest import main
 if __name__ == '__main__':
