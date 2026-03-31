@@ -36,7 +36,8 @@ class Display_Maze:
             path.append((x, y))
         return set(path)
 
-    def display(self, show_path: bool = False, change_color: bool = False) -> None:
+    def display(self, show_path: bool = False,
+                change_color: bool = False) -> None:
         directions = self.solver(self.maze)
         path_coords = self.build_path_coords(directions)
 
@@ -52,7 +53,9 @@ class Display_Maze:
         return line
 
     def middle_line(self, row: list["Cell"],
-                    path_coords: set[tuple[int, int]], show_path: bool = False, change_color: bool = False) -> str:
+                    path_coords: set[tuple[int, int]],
+                    show_path: bool = False,
+                    change_color: bool = False) -> str:
         RED = "\033[31m"
         GREEN = "\033[32m"
         ORANGE = "\033[43m"

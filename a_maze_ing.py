@@ -6,7 +6,7 @@ import sys
 import os
 
 
-def main(color: bool = False):
+def main(color: bool = False) -> None:
     try:
         config_parser = ConfigParser(sys.argv[1])
         config = config_parser.parse()

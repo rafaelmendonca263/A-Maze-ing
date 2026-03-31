@@ -4,11 +4,11 @@ PIP = $(VENV)/bin/pip
 PY = $(VENV)/bin/python
 
 install:
-	$(PYTHON) -m venv $(VENV)
+	test -d $(VENV) || $(PYTHON) -m venv $(VENV)
 	$(PIP) install --upgrade pip
 	$(PIP) install flake8 mypy
 
-run:
+run: install
 	$(PY) a_maze_ing.py config.txt
 
 debug:
