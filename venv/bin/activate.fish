@@ -33,7 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-set -gx VIRTUAL_ENV /root/42_new/Common_Core/Milestone_2/A-Maze-ing/venv
+set -gx VIRTUAL_ENV /home/danilo/gitzin/A-Maze-ing/venv
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH
