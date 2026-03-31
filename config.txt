@@ -1,7 +1,7 @@
 WIDTH=15
 HEIGHT=15
+
 ENTRY=1, 9
 EXIT=1, 2
 OUTPUT_FILE=output_maze.txt
-PERFECT=True
-#jjjjj
+PERFECT=False

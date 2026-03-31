@@ -4,6 +4,8 @@ class ConfigParser:
         self.config_file = config_file
 
     def clean_line(self, line: str) -> str | None:
+        if line.strip() == "":
+            return None
         line = line.strip()
         if "#" in line:
             if line.startswith("#") or line == "":
@@ -56,19 +58,26 @@ class ConfigParser:
                 num: int = int(value)
                 if key == "WIDTH":
                     if num > 45:
-                        raise ValueError("WIDTH must be less than or equal to 45")
+                        raise ValueError("WIDTH must be less "
+                                         "than or equal to 45")
                     if num < 9:
-                        raise ValueError("WIDTH must be greater than or equal to 8")
+                        raise ValueError("WIDTH must be greater "
+                                         "than or equal to 8")
                 elif key == "HEIGHT":
                     if num < 8:
-                        raise ValueError("HEIGHT must be greater than or equal to 9")
+                        raise ValueError("HEIGHT must be greater "
+                                         "than or equal to 9")
                     if num > 45:
-                        raise ValueError("HEIGHT must be less than or equal to 45")
+                        raise ValueError("HEIGHT must be "
+                                         "less than or equal to 45")
                 validated[key] = num
 
             elif key in ["ENTRY", "EXIT"]:
                 parts: list[str] = value.split(",")
-                if len(parts) != 2 or not all(p.strip().isdigit() for p in parts):
+                if (
+                    len(parts) != 2
+                    or not all(p.strip().isdigit() for p in parts)
+                ):
                     raise ValueError(f"{key} must be in "
                                      "format x,y with integers")
                 x: int = int(parts[0].strip())
