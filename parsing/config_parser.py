@@ -1,4 +1,17 @@
 
+from typing import TypedDict, Tuple
+from typing import cast
+
+
+class MazeConfig(TypedDict):
+    WIDTH: int
+    HEIGHT: int
+    ENTRY: Tuple[int, int]
+    EXIT: Tuple[int, int]
+    OUTPUT_FILE: str
+    PERFECT: bool
+
+
 class ConfigParser:
     def __init__(self, config_file: str) -> None:
         self.config_file = config_file
@@ -48,7 +61,8 @@ class ConfigParser:
     def validate_config(
         self,
         config: dict[str, str]
-    ) -> dict[str, int | tuple[int, int] | str | bool]:
+    ) -> MazeConfig:
+
         validated: dict[str, int | tuple[int, int] | str | bool] = {}
 
         for key, value in config.items():
@@ -101,24 +115,24 @@ class ConfigParser:
             if key not in validated:
                 raise KeyError(f"Missing required key: {key}")
 
-        return validated
+        return cast(MazeConfig, validated)
 
-    def parser_entry_exit(self, config: dict) -> bool:
+    def parser_entry_exit(self, config: MazeConfig) -> bool:
         entry = config["ENTRY"]
-        exit = config["EXIT"]
+        exit_ = config["EXIT"]
         width = config["WIDTH"]
         height = config["HEIGHT"]
 
         if not (0 <= entry[0] < width and 0 <= entry[1] < height):
-            raise ValueError("ENTRY coordinates must be within"
-                             " maze dimensions")
+            raise ValueError("ENTRY coordinates must "
+                             "be within maze dimensions")
 
-        if not (0 <= exit[0] < width and 0 <= exit[1] < height):
+        if not (0 <= exit_[0] < width and 0 <= exit_[1] < height):
             raise ValueError("EXIT coordinates must be within maze dimensions")
 
         return True
 
-    def parse(self) -> dict:
+    def parse(self) -> MazeConfig:
         config = self.load_config()
         if config is None:
             exit(1)

@@ -2,6 +2,7 @@ from collections import deque
 from typing import Deque
 from maze.generator import Maze
 from parsing.config_parser import ConfigParser
+from parsing.config_parser import MazeConfig
 
 
 def get_neighbors(position: tuple[int, int],
@@ -25,7 +26,7 @@ def get_neighbors(position: tuple[int, int],
     return valid_neighbors
 
 
-def solve_maze(maze: Maze, config: dict) -> list[str]:
+def solve_maze(maze: Maze, config: MazeConfig) -> list[str]:
     entry = config["ENTRY"]
     exit = config["EXIT"]
 
