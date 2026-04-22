@@ -11,7 +11,7 @@ install:
 run: install
 	$(PY) a_maze_ing.py config.txt
 
-debug:
+debug: install
 	$(PY) -m pdb a_maze_ing.py config.txt
 
 clean:
