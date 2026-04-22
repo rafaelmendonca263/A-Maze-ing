@@ -50,7 +50,10 @@ class ConfigParser:
                     config[key] = value
 
                 return config
-
+        except PermissionError:
+            print("Error: The file hasn't permission!")
+            print("For executes the program enter: chmod +r config.txt")
+            return None
         except FileNotFoundError:
             print("Configuration file not found.")
             return None
@@ -71,9 +74,9 @@ class ConfigParser:
                     raise ValueError(f"{key} must be a positive integer")
                 num: int = int(value)
                 if key == "WIDTH":
-                    if num > 45:
+                    if num > 42:
                         raise ValueError("WIDTH must be less "
-                                         "than or equal to 45")
+                                         "than or equal to 42")
                     if num < 9:
                         raise ValueError("WIDTH must be greater "
                                          "than or equal to 8")
@@ -81,9 +84,9 @@ class ConfigParser:
                     if num < 8:
                         raise ValueError("HEIGHT must be greater "
                                          "than or equal to 9")
-                    if num > 45:
+                    if num > 42:
                         raise ValueError("HEIGHT must be "
-                                         "less than or equal to 45")
+                                         "less than or equal to 42")
                 validated[key] = num
 
             elif key in ["ENTRY", "EXIT"]:
