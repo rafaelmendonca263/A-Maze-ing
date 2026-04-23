@@ -45,8 +45,10 @@ def main(color: bool = False) -> None:
             print("\nError: Enter a number between 1 and 4!\n")
 
         elif choice == "1":
+            os.system("clear")
             main(color)
         elif choice == "2":
+            os.system("clear")
             if show_hide % 2 != 0 and not color:
                 path = False
                 display.display(path, color)
@@ -62,6 +64,7 @@ def main(color: bool = False) -> None:
                     display.display(path, color)
             show_hide += 1
         elif choice == "3":
+            os.system("clear")
             if not color:
                 color = True
             elif color:

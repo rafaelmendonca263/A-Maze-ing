@@ -101,7 +101,7 @@ class Maze:
 
         probably = 0.03
         if self.height < 15 or self.width < 15:
-            probably = 0.15
+            probably = 0.03
         try:
             while (True):
                 if len(directions) == 0:

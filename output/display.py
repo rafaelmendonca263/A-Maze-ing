@@ -5,6 +5,57 @@ from maze.solver import solve_maze
 from maze.generator import Cell
 
 
+# === CORES PADRÃO ===
+BLACK   = "\033[30m"
+RED     = "\033[31m"
+GREEN   = "\033[32m"
+YELLOW  = "\033[33m"
+BLUE    = "\033[34m"
+MAGENTA = "\033[35m"
+CYAN    = "\033[36m"
+WHITE   = "\033[37m"
+# === CINZAS (FOREGROUND) ===
+GRAY_DARK   = "\033[90m"   # cinza escuro (bright black)
+GRAY_LIGHT  = "\033[37m"   # cinza claro (white normal)
+GRAY_SILVER = "\033[97m"   # branco brilhante (parece cinza muito claro)
+
+# === CORES BRILHANTES (BRIGHT) ===
+BRIGHT_BLACK   = "\033[90m"   # cinza escuro
+BRIGHT_RED     = "\033[91m"
+BRIGHT_GREEN   = "\033[92m"
+BRIGHT_YELLOW  = "\033[93m"
+BRIGHT_BLUE    = "\033[94m"
+BRIGHT_MAGENTA = "\033[95m"
+BRIGHT_CYAN    = "\033[96m"
+BRIGHT_WHITE   = "\033[97m"
+
+
+# === FUNDOS PADRÃO ===
+BG_BLACK   = "\033[40m"
+BG_RED     = "\033[41m"
+BG_GREEN   = "\033[42m"
+BG_YELLOW  = "\033[43m"
+BG_BLUE    = "\033[44m"
+BG_MAGENTA = "\033[45m"
+BG_CYAN    = "\033[46m"
+BG_WHITE   = "\033[47m"
+# === CINZAS (BACKGROUND) ===
+BG_GRAY_DARK   = "\033[100m"  # fundo cinza escuro
+BG_GRAY_LIGHT  = "\033[47m"   # fundo cinza claro
+BG_GRAY_SILVER = "\033[107m"  # fundo branco brilhante (quase prata)
+
+# === FUNDOS BRILHANTES ===
+BG_BRIGHT_BLACK   = "\033[100m"
+BG_BRIGHT_RED     = "\033[101m"
+BG_BRIGHT_GREEN   = "\033[102m"
+BG_BRIGHT_YELLOW  = "\033[103m"
+BG_BRIGHT_BLUE    = "\033[104m"
+BG_BRIGHT_MAGENTA = "\033[105m"
+BG_BRIGHT_CYAN    = "\033[106m"
+BG_BRIGHT_WHITE   = "\033[107m"
+
+RESET = "\033[0m"
+
 def solve_wrapper(maze: Maze) -> list[str]:
     config = ConfigParser("config.txt").parse()
     return solve_maze(maze, config)
@@ -42,40 +93,41 @@ class Display_Maze:
         path_coords = self.build_path_coords(directions)
 
         for row in self.maze.grid:
-            print(self.upper_line(row))
+            print(self.upper_line(row, change_color))
             print(self.middle_line(row, path_coords, show_path, change_color))
-        print(self.lower_line(self.maze.grid[-1]))
+        print(self.lower_line(self.maze.grid[-1], change_color))
 
-    def upper_line(self, row: list["Cell"]) -> str:
-        line = "+"
+    def upper_line(self, row: list["Cell"],
+                    change_color: bool = False) -> str:
+        if not change_color:
+            line = f"{BRIGHT_WHITE}+{RESET}"
+            for cell in row:
+                line += f"{BRIGHT_WHITE}---+{RESET}" if cell.direction["N"] else f"{BRIGHT_WHITE}   +{RESET}"
+            return line
+        line = f"{BRIGHT_GREEN}+{RESET}"
         for cell in row:
-            line += "---+" if cell.direction["N"] else "   +"
+            line += f"{BRIGHT_GREEN}---+{RESET}" if cell.direction["N"] else f"{BRIGHT_GREEN}   +{RESET}"
         return line
 
     def middle_line(self, row: list["Cell"],
                     path_coords: set[tuple[int, int]],
                     show_path: bool = False,
                     change_color: bool = False) -> str:
-        RED = "\033[31m"
-        GREEN = "\033[32m"
-        ORANGE = "\033[43m"
-        BLUE = "\033[44m"
-        PURPLE = "\033[45m"
-        CIANE = "\033[36m"
-        RESET = "\033[0m"
+
         entry = f"{GREEN}E{RESET}"
         exit = f"{RED}X{RESET}"
-        path = f"{BLUE} {RESET}"
-        cell_close = f"{PURPLE} {RESET}"
-
+        path = f"{BG_BLUE} {RESET}"
+        cell_close = f"{BG_MAGENTA} {RESET}"
+        bar = f"{BRIGHT_WHITE}|{RESET}"
         if change_color:
-            entry = f"{CIANE}E{RESET}"
-            exit = f"{GREEN}X{RESET}"
-            path = f"{PURPLE} {RESET}"
-            cell_close = f"{ORANGE} {RESET}"
+            entry = f"{CYAN}E{RESET}"
+            exit = f"{MAGENTA}X{RESET}"
+            path = f"{BG_BRIGHT_RED} {RESET}"
+            cell_close = f"{BG_BRIGHT_YELLOW} {RESET}"
+            bar = f"{BRIGHT_GREEN}|{RESET}"
         line = ""
         for cell in row:
-            line += "|" if cell.direction["W"] else " "
+            line += bar if cell.direction["W"] else " "
             if cell.entry:
                 symbol = entry
             elif cell.exit:
@@ -89,11 +141,17 @@ class Display_Maze:
 
             line += f" {symbol} "
 
-        line += "|" if row[-1].direction["E"] else " "
+        line += bar if row[-1].direction["E"] else " "
         return line
 
-    def lower_line(self, row: list["Cell"]) -> str:
-        line = "+"
+    def lower_line(self, row: list["Cell"],
+                    change_color: bool = False) -> str:
+        if not change_color:
+            line = f"{BRIGHT_WHITE}+{RESET}"
+            for cell in row:
+                line += f"{BRIGHT_WHITE}---+{RESET}" if cell.direction["S"] else f"{BRIGHT_WHITE}   +{RESET}"
+            return line
+        line = f"{BRIGHT_GREEN}+{RESET}"
         for cell in row:
-            line += "---+" if cell.direction["S"] else "   +"
+            line += f"{BRIGHT_GREEN}---+{RESET}" if cell.direction["S"] else f"{BRIGHT_GREEN}   +{RESET}"
         return line

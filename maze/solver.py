@@ -75,7 +75,6 @@ def write_solution(maze: Maze) -> None:
     config = ConfigParser("config.txt").parse()
 
     path = solve_maze(maze, config)
-
     if not path:
         solution = ""
     else:
