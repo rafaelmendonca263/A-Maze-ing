@@ -1,6 +1,6 @@
 from parsing.config_parser import ConfigParser
-from maze.generator import Maze
-from maze.solver import solve_maze, write_solution
+from mazegen import MazeGenerator
+from mazegen.solver import solve_maze, write_solution
 from output.display import Display_Maze
 import sys
 import os
@@ -8,13 +8,14 @@ import os
 
 def main(color: bool = False) -> None:
     try:
+        os.system("clear")
         config_parser = ConfigParser(sys.argv[1])
         config = config_parser.parse()
     except IndexError:
         print("ERROR: The program has to be executes: "
               "'python3 a_maze_ing.py config.txt'")
         exit(1)
-    maze = Maze(
+    maze = MazeGenerator(
         config["HEIGHT"],
         config["WIDTH"],
         config["ENTRY"],

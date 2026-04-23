@@ -1,12 +1,12 @@
 from collections import deque
 from typing import Deque
-from maze.generator import Maze
+from mazegen import MazeGenerator
 from parsing.config_parser import ConfigParser
 from parsing.config_parser import MazeConfig
 
 
 def get_neighbors(position: tuple[int, int],
-                  maze: Maze) -> list[tuple[str, tuple[int, int]]]:
+                  maze: MazeGenerator) -> list[tuple[str, tuple[int, int]]]:
     x, y = position
     cell = maze.grid[y][x]
     directions = []
@@ -26,7 +26,7 @@ def get_neighbors(position: tuple[int, int],
     return valid_neighbors
 
 
-def solve_maze(maze: Maze, config: MazeConfig) -> list[str]:
+def solve_maze(maze: MazeGenerator, config: MazeConfig) -> list[str]:
     entry = config["ENTRY"]
     exit = config["EXIT"]
 
@@ -71,7 +71,7 @@ def build_path_coords(
     return set(path)
 
 
-def write_solution(maze: Maze) -> None:
+def write_solution(maze: MazeGenerator) -> None:
     config = ConfigParser("config.txt").parse()
 
     path = solve_maze(maze, config)

@@ -1,7 +1,7 @@
 import random
 
 
-class Maze:
+class MazeGenerator:
     class Cell:
         def __init__(self, y: int, x: int, y_len: int, x_len: int) -> None:
             self.direction = {

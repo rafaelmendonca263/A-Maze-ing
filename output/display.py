@@ -1,7 +1,7 @@
 from collections.abc import Callable
 from parsing.config_parser import ConfigParser
-from maze.generator import Maze
-from maze.solver import solve_maze
+from mazegen import MazeGenerator
+from mazegen.solver import solve_maze
 
 
 RED = "\033[31m"
@@ -42,16 +42,16 @@ BG_BRIGHT_WHITE = "\033[107m"
 RESET = "\033[0m"
 
 
-def solve_wrapper(maze: Maze) -> list[str]:
+def solve_wrapper(maze: MazeGenerator) -> list[str]:
     config = ConfigParser("config.txt").parse()
-    return solve_maze(maze, config)[0]
+    return solve_maze(maze, config)
 
 
 class Display_Maze:
     def __init__(
         self,
-        maze: Maze,
-        solver: Callable[[Maze], list[str]] = solve_wrapper
+        maze: MazeGenerator,
+        solver: Callable[[MazeGenerator], list[str]] = solve_wrapper
     ) -> None:
         self.maze = maze
         self.solver = solver
@@ -83,7 +83,7 @@ class Display_Maze:
             print(self.middle_line(row, path_coords, show_path, change_color))
         print(self.lower_line(self.maze.grid[-1], change_color))
 
-    def upper_line(self, row: list["Maze.Cell"],
+    def upper_line(self, row: list["MazeGenerator.Cell"],
                    change_color: bool = False) -> str:
         if not change_color:
             line = f"{BRIGHT_WHITE}+{RESET}"
@@ -99,7 +99,7 @@ class Display_Maze:
                      else f"{BRIGHT_GREEN}   +{RESET}")
         return line
 
-    def middle_line(self, row: list["Maze.Cell"],
+    def middle_line(self, row: list["MazeGenerator.Cell"],
                     path_coords: set[tuple[int, int]],
                     show_path: bool = False,
                     change_color: bool = False) -> str:
@@ -134,7 +134,7 @@ class Display_Maze:
         line += bar if row[-1].direction["E"] else " "
         return line
 
-    def lower_line(self, row: list["Maze.Cell"],
+    def lower_line(self, row: list["MazeGenerator.Cell"],
                    change_color: bool = False) -> str:
         if not change_color:
             line = f"{BRIGHT_WHITE}+{RESET}"

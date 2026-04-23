@@ -2,3 +2,4 @@
 *.pyc
 output_maze.txt
 venv/
+dist/
