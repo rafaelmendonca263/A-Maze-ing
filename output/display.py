@@ -1,7 +1,6 @@
 from collections.abc import Callable
 from parsing.config_parser import ConfigParser
 from mazegen import MazeGenerator
-from mazegen.solver import solve_maze
 
 
 RED = "\033[31m"
@@ -44,7 +43,7 @@ RESET = "\033[0m"
 
 def solve_wrapper(maze: MazeGenerator) -> list[str]:
     config = ConfigParser("config.txt").parse()
-    return solve_maze(maze, config)
+    return MazeGenerator.SolveMaze.solve_maze(maze, config)
 
 
 class Display_Maze:
@@ -75,7 +74,7 @@ class Display_Maze:
 
     def display(self, show_path: bool = False,
                 change_color: bool = False) -> None:
-        directions = self.solver(self.maze)
+        directions = self.solver()
         path_coords = self.build_path_coords(directions)
 
         for row in self.maze.grid:

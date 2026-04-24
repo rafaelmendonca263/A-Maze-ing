@@ -1,6 +1,5 @@
 from parsing.config_parser import ConfigParser
 from mazegen import MazeGenerator
-from mazegen.solver import solve_maze, write_solution
 from output.display import Display_Maze
 import sys
 import os
@@ -24,13 +23,14 @@ def main(color: bool = False) -> None:
         config["PERFECT"],
         
     )
+    sv = MazeGenerator.SolveMaze(maze, config)
     display = Display_Maze(
         maze,
-        lambda m: solve_maze(m, config)
+        sv.solve_maze
     )
 
     display.display(False, color)
-    write_solution(maze)
+    sv.write_solution()
     show_hide = 2
     path = False
     while (1):

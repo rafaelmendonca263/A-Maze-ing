@@ -65,7 +65,10 @@ Notes
 • The internal structure format does not need to match the output file format.
 """
 import random
-
+from collections import deque
+from typing import Deque
+from parsing.config_parser import ConfigParser
+from parsing.config_parser import MazeConfig
 
 class MazeGenerator:
     class Cell:
@@ -117,7 +120,6 @@ class MazeGenerator:
         else:
             self.dfs_backtracing(self.entry[0], self.entry[1], False)
         self.output_hex()
-        self.solution = self.solve_maze()
 
     def close_cell(self, y: int, x: int) -> None:
         if self.grid[y][x].entry or self.grid[y][x].exit:
@@ -284,3 +286,85 @@ class MazeGenerator:
 
     def get_maze(self) -> None:
         return self.grid
+
+    class SolveMaze:
+        def __init__(self, maze, config):
+            self.maze = maze
+            self.config = config
+            
+        @staticmethod
+        def get_neighbors(position: tuple[int, int],
+                        maze: 'MazeGenerator') -> list[tuple[str, tuple[int, int]]]:
+            x, y = position
+            cell = maze.grid[y][x]
+            directions = []
+            if cell.direction["N"] == 0:
+                directions.append(("N", (x, y - 1)))
+            if cell.direction["E"] == 0:
+                directions.append(("E", (x + 1, y)))
+            if cell.direction["S"] == 0:
+                directions.append(("S", (x, y + 1)))
+            if cell.direction["W"] == 0:
+                directions.append(("W", (x - 1, y)))
+            valid_neighbors = []
+            for direction, neighbor in directions:
+                nx, ny = neighbor
+                if 0 <= nx < maze.width and 0 <= ny < maze.height:
+                    valid_neighbors.append((direction, neighbor))
+            return valid_neighbors
+
+        def solve_maze(self) -> list[str]:
+            entry = self.config["ENTRY"]
+            exit = self.config["EXIT"]
+
+            queue: Deque[tuple[tuple[int, int], list[str]]] = deque()
+            queue.append((entry, []))
+
+            visited = set([entry])
+
+            while queue:
+                current_position, path = queue.popleft()
+
+                if current_position == exit:
+                    return path
+
+                for direction, neighbor in self.get_neighbors(current_position, self.maze):
+                    if neighbor not in visited:
+                        visited.add(neighbor)
+                        queue.append((neighbor, path + [direction]))
+
+            return []
+
+        @staticmethod
+        def build_path_coords(
+            entry: tuple[int, int],
+            directions: list[str]
+        ) -> set[tuple[int, int]]:
+            x, y = entry
+            path = [(x, y)]
+
+            for d in directions:
+                if d == "N":
+                    y -= 1
+                elif d == "S":
+                    y += 1
+                elif d == "E":
+                    x += 1
+                elif d == "W":
+                    x -= 1
+
+                path.append((x, y))
+
+            return set(path)
+
+        def write_solution(self) -> None:
+            config = ConfigParser("config.txt").parse()
+
+            path = self.solve_maze()
+            if not path:
+                solution = ""
+            else:
+                solution = "".join(path)
+
+            with open(config["OUTPUT_FILE"], "a") as f:
+                f.write(solution)
