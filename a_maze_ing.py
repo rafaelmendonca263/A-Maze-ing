@@ -14,15 +14,7 @@ def main(color: bool = False) -> None:
         print("ERROR: The program has to be executes: "
               "'python3 a_maze_ing.py config.txt'")
         exit(1)
-    maze = MazeGenerator(
-        config["HEIGHT"],
-        config["WIDTH"],
-        config["ENTRY"],
-        config["EXIT"],
-        config["OUTPUT_FILE"],
-        config["PERFECT"],
-        
-    )
+    maze = MazeGenerator(config)
     sv = MazeGenerator.SolveMaze(maze, config)
     display = Display_Maze(
         maze,

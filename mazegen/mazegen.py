@@ -25,7 +25,7 @@ Basic Usage
 
     mg.generate()              # Maze generation (DFS)
     maze = mg.get_maze()       # Internal structure
-    path = mg.get_solution()   # Shortest path (BFS)
+    path = mg.get_path()   # Shortest path (BFS)
 
 Parameters
 ----------
@@ -101,25 +101,25 @@ class MazeGenerator:
         def __repr__(self) -> str:
             return f"C({self.x},{self.y})"
 
-    def __init__(self, height: int, width: int, entry: tuple[int, int],
-                 exit: tuple[int, int], output_file: str,
-                 perfect: bool, seed: int | None = None) -> None:
-        if seed is not None:
-            random.seed(seed)
+    def __init__(self, config) -> None:
+        if config.get("SEED") is not None:
+            random.seed(config["SEED"])
 
-        self.height = height
-        self.width = width
-        self.entry = entry
-        self.exit = exit
-        self.output_file = output_file
-        self.perfect = perfect
+        self.height = config["HEIGHT"]
+        self.width = config["WIDTH"]
+        self.entry = config["ENTRY"]
+        self.exit = config["EXIT"]
+        self.output_file = config["OUTPUT_FILE"]
+        self.perfect = config["PERFECT"]
         self.grid_creator()
         self.fourty_two()
-        if perfect:
+        if self.perfect:
             self.dfs_backtracing(self.entry[0], self.entry[1])
         else:
             self.dfs_backtracing(self.entry[0], self.entry[1], False)
         self.output_hex()
+        sv = self.SolveMaze(self, config)
+        self.path = sv.solve_maze()
 
     def close_cell(self, y: int, x: int) -> None:
         if self.grid[y][x].entry or self.grid[y][x].exit:
@@ -171,8 +171,8 @@ class MazeGenerator:
         directions = ["N", "E", "S", "W"]
 
         probably = 0.03
-        if self.height < 15 or self.width < 15:
-            probably = 0.03
+        if self.height <= 10 or self.width <= 10:
+            probably = 0.12
         try:
             while (True):
                 if len(directions) == 0:
@@ -281,8 +281,8 @@ class MazeGenerator:
         with open(self.output_file, "w") as f:
             f.write(output)
 
-    def get_solution(self) -> None:
-        return self.solution
+    def get_path(self) -> None:
+        return self.path
 
     def get_maze(self) -> None:
         return self.grid

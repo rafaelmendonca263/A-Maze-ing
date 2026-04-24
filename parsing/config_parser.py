@@ -10,6 +10,7 @@ class MazeConfig(TypedDict):
     EXIT: Tuple[int, int]
     OUTPUT_FILE: str
     PERFECT: bool
+    SEED: int | None
 
 
 class ConfigParser:
@@ -69,7 +70,7 @@ class ConfigParser:
         validated: dict[str, int | tuple[int, int] | str | bool] = {}
 
         for key, value in config.items():
-            if key in ["WIDTH", "HEIGHT"]:
+            if key in ["WIDTH", "HEIGHT","SEED"]:
                 if not value.isdigit() or int(value) <= 0:
                     raise ValueError(f"{key} must be a positive integer")
                 num: int = int(value)
@@ -87,6 +88,14 @@ class ConfigParser:
                     if num > 42:
                         raise ValueError("HEIGHT must be "
                                          "less than or equal to 42")
+                elif key == "SEED":
+                    try:
+                        if config["SEED"] is not None:
+                            int(config["SEED"])
+                        else:
+                            validated[key] = None
+                    except ValueError as e:
+                        print(f"{e}")
                 validated[key] = num
 
             elif key in ["ENTRY", "EXIT"]:
