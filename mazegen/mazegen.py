@@ -68,7 +68,7 @@ import random
 from collections import deque
 from typing import Deque
 from parsing.config_parser import ConfigParser
-from parsing.config_parser import MazeConfig
+
 
 class MazeGenerator:
     class Cell:
@@ -291,10 +291,11 @@ class MazeGenerator:
         def __init__(self, maze, config):
             self.maze = maze
             self.config = config
-            
+
         @staticmethod
         def get_neighbors(position: tuple[int, int],
-                        maze: 'MazeGenerator') -> list[tuple[str, tuple[int, int]]]:
+                          maze: 'MazeGenerator') -> list[tuple[str, tuple[int, int]]]:
+
             x, y = position
             cell = maze.grid[y][x]
             directions = []
@@ -328,7 +329,8 @@ class MazeGenerator:
                 if current_position == exit:
                     return path
 
-                for direction, neighbor in self.get_neighbors(current_position, self.maze):
+                for direction, neighbor in self.get_neighbors(current_position,
+                                                              self.maze):
                     if neighbor not in visited:
                         visited.add(neighbor)
                         queue.append((neighbor, path + [direction]))
@@ -368,3 +370,34 @@ class MazeGenerator:
 
             with open(config["OUTPUT_FILE"], "a") as f:
                 f.write(solution)
+
+        def find_paths(self, x: int, y: int, path) -> None:
+            self.grid[y][x].visited = True
+            directions = ["N", "E", "S", "W"]
+            paths = []
+            while (True):
+                if self.grid[y][x].exit:
+                    paths.append(path)
+                if len(directions) == 0:
+                    return
+                dir = random.choice(directions)
+                directions.remove(dir)
+                if dir == "N" and not self.grid[y][x].direction["N"]:
+                    if not self.grid[y - 1][x].visited:
+                        path.append("N")
+                        self.dfs_backtracing(x, y - 1, path)
+
+                elif dir == "E" and not self.grid[y][x].direction["E"]:
+                    if not self.grid[y][x + 1].visited:
+                        path.append("E")
+                        self.dfs_backtracing(x + 1, y, path)
+
+                elif dir == "S" and not self.grid[y][x].direction["S"]:
+                    if not self.grid[y + 1][x].visited:
+                        path.append("S")
+                        self.dfs_backtracing(x, y + 1, path)
+
+                elif dir == "W" and not self.grid[y][x].direction["W"]:
+                    if not self.grid[y][x - 1].visited:
+                        path.append("W")
+                        self.dfs_backtracing(x - 1, y, path)
