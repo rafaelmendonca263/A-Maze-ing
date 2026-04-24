@@ -110,7 +110,7 @@ class Display_Maze:
         cell_close = f"{BG_MAGENTA} {RESET}"
         bar = f"{BRIGHT_WHITE}|{RESET}"
         if change_color:
-            entry = f"{CYAN}E{RESET}"
+            entry = f"{BRIGHT_RED}E{RESET}"
             exit = f"{MAGENTA}X{RESET}"
             path = f"{BG_BRIGHT_RED} {RESET}"
             cell_close = f"{BG_BRIGHT_YELLOW} {RESET}"

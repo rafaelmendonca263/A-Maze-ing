@@ -21,9 +21,9 @@ def main(color: bool = False) -> None:
         config["ENTRY"],
         config["EXIT"],
         config["OUTPUT_FILE"],
-        config["PERFECT"]
+        config["PERFECT"],
+        
     )
-
     display = Display_Maze(
         maze,
         lambda m: solve_maze(m, config)

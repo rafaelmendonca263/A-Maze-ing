@@ -1,3 +1,69 @@
+"""
+MazeGenerator – Reusable Maze Generation Module
+==============================================
+
+This module provides the MazeGenerator class used in the A‑Maze‑Ing project.
+It is a standalone, importable maze generator suitable for packaging as
+mazegen-* and installation via pip. The generator supports configurable size,
+entry/exit coordinates, perfect/non‑perfect generation, optional random seed,
+and exposes both the internal maze structure and a shortest‑path solution.
+
+Basic Usage
+-----------
+
+    from mazegen import MazeGenerator
+
+    mg = MazeGenerator(
+        height=10,
+        width=10,
+        entry=(0, 0),
+        exit=(9, 9),
+        output_file="maze.txt",
+        perfect=True,
+        seed=42
+    )
+
+    mg.generate()              # Maze generation (DFS)
+    maze = mg.get_maze()       # Internal structure
+    path = mg.get_solution()   # Shortest path (BFS)
+
+Parameters
+----------
+
+height : int
+    Number of rows in the maze.
+width : int
+    Number of columns in the maze.
+entry : (int, int)
+    Starting cell coordinates (x, y).
+exit : (int, int)
+    Ending cell coordinates (x, y).
+output_file : str
+    File where the hexadecimal maze representation is written.
+perfect : bool
+    If True, the maze contains no cycles.
+seed : int, optional
+    Optional seed for reproducible maze generation.
+
+Public Methods
+--------------
+
+generate()
+    Generates the maze using DFS backtracking.
+get_maze()
+    Returns the internal maze representation.
+get_solution()
+    Returns the shortest path from entry to exit (computed via BFS).
+
+Notes
+-----
+
+• This module only provides reusable generation and solving logic.
+  Rendering, ASCII display, configuration parsing, and direction output
+  belong to the main A‑Maze‑Ing project.
+
+• The internal structure format does not need to match the output file format.
+"""
 import random
 
 
@@ -34,7 +100,10 @@ class MazeGenerator:
 
     def __init__(self, height: int, width: int, entry: tuple[int, int],
                  exit: tuple[int, int], output_file: str,
-                 perfect: bool) -> None:
+                 perfect: bool, seed: int | None = None) -> None:
+        if seed is not None:
+            random.seed(seed)
+
         self.height = height
         self.width = width
         self.entry = entry
@@ -48,6 +117,7 @@ class MazeGenerator:
         else:
             self.dfs_backtracing(self.entry[0], self.entry[1], False)
         self.output_hex()
+        self.solution = self.solve_maze()
 
     def close_cell(self, y: int, x: int) -> None:
         if self.grid[y][x].entry or self.grid[y][x].exit:
@@ -208,3 +278,9 @@ class MazeGenerator:
         output += f"\n{self.exit[0]}, {self.exit[1]}\n"
         with open(self.output_file, "w") as f:
             f.write(output)
+
+    def get_solution(self) -> None:
+        return self.solution
+
+    def get_maze(self) -> None:
+        return self.grid
