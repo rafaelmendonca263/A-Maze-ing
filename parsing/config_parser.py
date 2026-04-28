@@ -1,6 +1,8 @@
+from typing import cast, TYPE_CHECKING
 
-from mazegen.mazegen import MazeConfig
-from typing import cast
+
+if TYPE_CHECKING:
+    from mazegen.mazegen import MazeConfig
 
 
 class ConfigParser:
@@ -55,7 +57,7 @@ class ConfigParser:
     def validate_config(
         self,
         config: dict[str, str]
-    ) -> MazeConfig:
+    ) -> "MazeConfig":
 
         validated: dict[str, int | tuple[int, int] | str | bool] = {}
 
@@ -117,9 +119,9 @@ class ConfigParser:
             if key not in validated:
                 raise KeyError(f"Missing required key: {key}")
 
-        return cast(MazeConfig, validated)
+        return cast("MazeConfig", validated)
 
-    def parser_entry_exit(self, config: MazeConfig) -> bool:
+    def parser_entry_exit(self, config: "MazeConfig") -> bool:
         entry = config["ENTRY"]
         exit_ = config["EXIT"]
         width = config["WIDTH"]
@@ -134,7 +136,7 @@ class ConfigParser:
 
         return True
 
-    def parse(self) -> MazeConfig:
+    def parse(self) -> "MazeConfig":
         config = self.load_config()
         if config is None:
             exit(1)

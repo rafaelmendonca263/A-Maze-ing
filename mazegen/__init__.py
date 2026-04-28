@@ -1,4 +1,4 @@
-from .mazegen import MazeGenerator
+from .mazegen import MazeGenerator, MazeConfig
 
 
-all = [MazeGenerator]
+__all__ = ["MazeGenerator", "MazeConfig"]

@@ -1,5 +1,5 @@
-from parsing.config_parser import ConfigParser, MazeConfig
-from mazegen import MazeGenerator
+from parsing.config_parser import ConfigParser
+from mazegen import MazeGenerator, MazeConfig
 from output.display import Display_Maze
 import sys
 import os

@@ -4,4 +4,3 @@ ENTRY=2, 0
 EXIT=18, 2
 OUTPUT_FILE=output_maze.txt
 PERFECT=False
-SEED=42
