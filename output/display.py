@@ -1,5 +1,4 @@
 from collections.abc import Callable
-from parsing.config_parser import ConfigParser
 from mazegen import MazeGenerator
 
 
@@ -41,23 +40,18 @@ BG_BRIGHT_WHITE = "\033[107m"
 RESET = "\033[0m"
 
 
-def solve_wrapper(maze: MazeGenerator) -> list[str]:
-    config = ConfigParser("config.txt").parse()
-    return MazeGenerator.SolveMaze.solve_maze(maze, config)
-
-
 class Display_Maze:
     def __init__(
         self,
         maze: MazeGenerator,
-        solver: Callable[[MazeGenerator], list[str]] = solve_wrapper
+        solver: Callable[[], list[str]],
     ) -> None:
         self.maze = maze
         self.solver = solver
 
     def build_path_coords(self, directions: list[str]) -> set[tuple[int, int]]:
         x, y = self.maze.entry
-        path = [(x, y)]
+        path: list[tuple[int, int]] = [(x, y)]
 
         for d in directions:
             if d == "N":

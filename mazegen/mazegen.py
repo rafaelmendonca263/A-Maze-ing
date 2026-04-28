@@ -64,8 +64,18 @@ Notes
 """
 import random
 from collections import deque
-from typing import Deque
-from parsing.config_parser import ConfigParser
+from typing import Deque, Any
+from typing import TypedDict
+
+
+class MazeConfig(TypedDict):
+    HEIGHT: int
+    WIDTH: int
+    ENTRY: tuple[int, int]
+    EXIT: tuple[int, int]
+    PERFECT: bool
+    SEED: int
+    OUTPUT_FILE: str
 
 
 class MazeGenerator:
@@ -99,10 +109,9 @@ class MazeGenerator:
         def __repr__(self) -> str:
             return f"C({self.x},{self.y})"
 
-    def __init__(self, config) -> None:
-        if config.get("SEED") is not None:
-            random.seed(config["SEED"])
-
+    def __init__(self, config: MazeConfig) -> None:
+        random.seed(config["SEED"])
+        self.config = config
         self.height = config["HEIGHT"]
         self.width = config["WIDTH"]
         self.entry = config["ENTRY"]
@@ -170,9 +179,8 @@ class MazeGenerator:
     def dfs_backtracing(self, x: int, y: int, perfect: bool = True) -> None:
         self.grid[y][x].visited = True
         directions = ["N", "E", "S", "W"]
-
         probably = 0.03
-        if self.height <= 10 or self.width <= 10:
+        if self.height < 13 or self.width < 13:
             probably = 0.12
         try:
             while (True):
@@ -232,7 +240,7 @@ class MazeGenerator:
 
     def make_imperfect(self, extra_paths: int = 1) -> None:
         walls_removed = 0
-        max_attempts = self.width * self.height * 2 
+        max_attempts = self.width * self.height * 2
         attempts = 0
 
         while walls_removed < extra_paths and attempts < max_attempts:
@@ -240,7 +248,13 @@ class MazeGenerator:
             x = random.randint(0, self.width - 1)
             y = random.randint(0, self.height - 1)
 
-            valid_dirs = [d for d in ["N", "E", "S", "W"] if not self.grid[y][x].maze_limit[d] and not self.grid[y][x].closed]
+            dirs = ["N", "E", "S", "W"]
+            valid_dirs = [
+                          d for d in dirs
+                          if not self.grid[y][x].maze_limit[d]
+                          and not self.grid[y][x].closed
+                ]
+
             if not valid_dirs:
                 continue
 
@@ -337,24 +351,29 @@ class MazeGenerator:
         with open(self.output_file, "w") as f:
             f.write(output)
 
-    def get_path(self) -> None:
+    def get_path(self) -> list[str]:
         return self.path
 
-    def get_maze(self) -> None:
+    def get_maze(self) -> list[list[Cell]]:
         return self.grid
 
     class SolveMaze:
-        def __init__(self, maze, config):
+        def __init__(self, maze: "MazeGenerator", config: MazeConfig) -> None:
             self.maze = maze
             self.config = config
+            self.grid: list[list[MazeGenerator.Cell]] = maze.grid
+            self.dfs_backtracing: Any = maze.dfs_backtracing
 
         @staticmethod
-        def get_neighbors(position: tuple[int, int],
-                          maze: 'MazeGenerator') -> list[tuple[str, tuple[int, int]]]:
+        def get_neighbors(
+            position: tuple[int, int],
+            maze: 'MazeGenerator'
+        ) -> list[tuple[str, tuple[int, int]]]:
 
             x, y = position
             cell = maze.grid[y][x]
-            directions = []
+            directions: list[tuple[str, tuple[int, int]]] = []
+
             if cell.direction["N"] == 0:
                 directions.append(("N", (x, y - 1)))
             if cell.direction["E"] == 0:
@@ -363,21 +382,22 @@ class MazeGenerator:
                 directions.append(("S", (x, y + 1)))
             if cell.direction["W"] == 0:
                 directions.append(("W", (x - 1, y)))
-            valid_neighbors = []
-            for direction, neighbor in directions:
-                nx, ny = neighbor
+
+            valid_neighbors: list[tuple[str, tuple[int, int]]] = []
+            for direction, (nx, ny) in directions:
                 if 0 <= nx < maze.width and 0 <= ny < maze.height:
-                    valid_neighbors.append((direction, neighbor))
+                    valid_neighbors.append((direction, (nx, ny)))
+
             return valid_neighbors
 
         def solve_maze(self) -> list[str]:
-            entry = self.config["ENTRY"]
-            exit = self.config["EXIT"]
+            entry: tuple[int, int] = self.config["ENTRY"]
+            exit: tuple[int, int] = self.config["EXIT"]
 
             queue: Deque[tuple[tuple[int, int], list[str]]] = deque()
             queue.append((entry, []))
 
-            visited = set([entry])
+            visited: set[tuple[int, int]] = {entry}
 
             while queue:
                 current_position, path = queue.popleft()
@@ -398,8 +418,9 @@ class MazeGenerator:
             entry: tuple[int, int],
             directions: list[str]
         ) -> set[tuple[int, int]]:
+
             x, y = entry
-            path = [(x, y)]
+            path: list[tuple[int, int]] = [(x, y)]
 
             for d in directions:
                 if d == "N":
@@ -416,44 +437,42 @@ class MazeGenerator:
             return set(path)
 
         def write_solution(self) -> None:
-            config = ConfigParser("config.txt").parse()
-
             path = self.solve_maze()
-            if not path:
-                solution = ""
-            else:
-                solution = "".join(path)
+            solution = "".join(path) if path else ""
 
-            with open(config["OUTPUT_FILE"], "a") as f:
+            with open(self.config["OUTPUT_FILE"], "a") as f:
                 f.write(solution)
 
-        def find_paths(self, x: int, y: int, path) -> None:
+        def find_paths(self, x: int, y: int, path: list[str]) -> None:
             self.grid[y][x].visited = True
             directions = ["N", "E", "S", "W"]
-            paths = []
-            while (True):
+
+            while True:
                 if self.grid[y][x].exit:
-                    paths.append(path)
-                if len(directions) == 0:
                     return
-                dir = random.choice(directions)
-                directions.remove(dir)
-                if dir == "N" and not self.grid[y][x].direction["N"]:
+
+                if not directions:
+                    return
+
+                dir_choice = random.choice(directions)
+                directions.remove(dir_choice)
+
+                if dir_choice == "N" and not self.grid[y][x].direction["N"]:
                     if not self.grid[y - 1][x].visited:
                         path.append("N")
                         self.dfs_backtracing(x, y - 1, path)
 
-                elif dir == "E" and not self.grid[y][x].direction["E"]:
+                elif dir_choice == "E" and not self.grid[y][x].direction["E"]:
                     if not self.grid[y][x + 1].visited:
                         path.append("E")
                         self.dfs_backtracing(x + 1, y, path)
 
-                elif dir == "S" and not self.grid[y][x].direction["S"]:
+                elif dir_choice == "S" and not self.grid[y][x].direction["S"]:
                     if not self.grid[y + 1][x].visited:
                         path.append("S")
                         self.dfs_backtracing(x, y + 1, path)
 
-                elif dir == "W" and not self.grid[y][x].direction["W"]:
+                elif dir_choice == "W" and not self.grid[y][x].direction["W"]:
                     if not self.grid[y][x - 1].visited:
                         path.append("W")
                         self.dfs_backtracing(x - 1, y, path)

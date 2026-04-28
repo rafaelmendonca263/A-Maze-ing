@@ -1,36 +1,48 @@
-from parsing.config_parser import ConfigParser
+from parsing.config_parser import ConfigParser, MazeConfig
 from mazegen import MazeGenerator
 from output.display import Display_Maze
 import sys
 import os
+import random
 
 
 def main(color: bool = False) -> None:
     try:
         os.system("clear")
         config_parser = ConfigParser(sys.argv[1])
-        config = config_parser.parse()
+        config: MazeConfig = config_parser.parse()
     except IndexError:
         print("ERROR: The program has to be executes: "
               "'python3 a_maze_ing.py config.txt'")
         exit(1)
+    if not config.get("SEED"):
+        config["SEED"] = random.randrange(2**32)
+
     maze = MazeGenerator(config)
     sv = MazeGenerator.SolveMaze(maze, config)
     display = Display_Maze(
         maze,
-        sv.solve_maze
+        sv.solve_maze,
     )
-
     display.display(False, color)
     sv.write_solution()
     show_hide = 2
     path = False
-    while (1):
-        print("=== A-Maze-ing ===")
+    while True:
+        print("╔═════════════════ Manual ══════════════════╗")
         print("1. Re-generate a new maze")
         print("2. Show/Hide path from entry to exit")
         print("3. Rotate maze colors")
         print("4. Quit")
+        print("╔═════════════════ Status ══════════════════╗")
+        print(f"  ==== Height: {config['HEIGHT']}, Width: {config['WIDTH']}")
+        print(f"  ==== Entry: x({config['ENTRY'][0]}), y({config['ENTRY'][1]}"
+              f") ││ Exit: x({config['EXIT'][0]}), y({config['EXIT'][1]})")
+        print(f"  ==== Maze type: "
+              f"{'Perfect Maze' if config['PERFECT'] else 'Imperfect Maze'}")
+        print(f"  ==== Seed: {config['SEED']}")
+
+        print("╚═══════════════════════════════════════════╝")
         choice = input("Choice? (1-4): ")
         if choice not in ("1", "2", "3", "4"):
             os.system("clear")
@@ -42,26 +54,16 @@ def main(color: bool = False) -> None:
             main(color)
         elif choice == "2":
             os.system("clear")
-            if show_hide % 2 != 0 and not color:
-                path = False
-                display.display(path, color)
-            elif show_hide % 2 != 0 and color:
+            if show_hide % 2 != 0:
                 path = False
                 display.display(path, color)
             else:
-                if color:
-                    path = True
-                    display.display(path, color)
-                else:
-                    path = True
-                    display.display(path, color)
+                path = True
+                display.display(path, color)
             show_hide += 1
         elif choice == "3":
             os.system("clear")
-            if not color:
-                color = True
-            elif color:
-                color = False
+            color = not color
             display.display(path, color)
         elif choice == "4":
             exit(0)

@@ -1,16 +1,6 @@
 
-from typing import TypedDict, Tuple
+from mazegen.mazegen import MazeConfig
 from typing import cast
-
-
-class MazeConfig(TypedDict):
-    WIDTH: int
-    HEIGHT: int
-    ENTRY: Tuple[int, int]
-    EXIT: Tuple[int, int]
-    OUTPUT_FILE: str
-    PERFECT: bool
-    SEED: int | None
 
 
 class ConfigParser:
@@ -70,7 +60,7 @@ class ConfigParser:
         validated: dict[str, int | tuple[int, int] | str | bool] = {}
 
         for key, value in config.items():
-            if key in ["WIDTH", "HEIGHT","SEED"]:
+            if key in ["WIDTH", "HEIGHT", "SEED"]:
                 if not value.isdigit() or int(value) <= 0:
                     raise ValueError(f"{key} must be a positive integer")
                 num: int = int(value)
