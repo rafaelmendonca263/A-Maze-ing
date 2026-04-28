@@ -21,11 +21,9 @@ Basic Usage
         output_file="maze.txt",
         perfect=True,
         seed=42
-    )
-
-    mg.generate()              # Maze generation (DFS)
+    )                          # Maze generation (DFS)
     maze = mg.get_maze()       # Internal structure
-    path = mg.get_path()   # Shortest path (BFS)
+    path = mg.get_path()       # Shortest path (BFS)
 
 Parameters
 ----------
