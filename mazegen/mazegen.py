@@ -179,9 +179,9 @@ class MazeGenerator:
     def dfs_backtracing(self, x: int, y: int, perfect: bool = True) -> None:
         self.grid[y][x].visited = True
         directions = ["N", "E", "S", "W"]
-        probably = 0.05
+        probably = 0.04
         if self.height < 13 and self.width < 13:
-            probably = 0.12
+            probably = 0.10
         try:
             while (True):
                 if len(directions) == 0:
@@ -236,7 +236,7 @@ class MazeGenerator:
                         self.remove_wall(x, y, x - 1, y)
                         self.dfs_backtracing(x - 1, y)
         except Exception:
-            pass
+            self.dfs_backtracing(x, y, perfect)
 
     def make_imperfect(self, extra_paths: int = 1) -> None:
         walls_removed = 0

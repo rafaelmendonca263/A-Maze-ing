@@ -73,5 +73,5 @@ if __name__ == "__main__":
     try:
         main()
     except EOFError:
-        print("User kill the program with EOF")
+        print("\nUser kill the program with EOF")
         exit(1)
