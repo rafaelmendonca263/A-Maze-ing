@@ -21,7 +21,6 @@ def main(color: bool = False) -> None:
         sv.solve_maze
     )
 
-
     display.display(False, color)
     sv.write_solution()
     show_hide = 2

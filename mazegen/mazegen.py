@@ -111,10 +111,13 @@ class MazeGenerator:
         self.perfect = config["PERFECT"]
         self.grid_creator()
         self.fourty_two()
-        if self.perfect:
-            self.dfs_backtracing(self.entry[0], self.entry[1])
-        else:
-            self.dfs_backtracing(self.entry[0], self.entry[1], False)
+
+        self.dfs_backtracing(self.entry[0], self.entry[1], perfect=True)
+
+        if not self.perfect:
+            while not self.has_multiple_paths():
+                self.make_imperfect(extra_paths=1)
+
         self.output_hex()
         sv = self.SolveMaze(self, config)
         self.path = sv.solve_maze()
@@ -226,6 +229,61 @@ class MazeGenerator:
                         self.dfs_backtracing(x - 1, y)
         except Exception:
             pass
+
+    def make_imperfect(self, extra_paths: int = 1) -> None:
+        walls_removed = 0
+        max_attempts = self.width * self.height * 2 
+        attempts = 0
+
+        while walls_removed < extra_paths and attempts < max_attempts:
+            attempts += 1
+            x = random.randint(0, self.width - 1)
+            y = random.randint(0, self.height - 1)
+
+            valid_dirs = [d for d in ["N", "E", "S", "W"] if not self.grid[y][x].maze_limit[d] and not self.grid[y][x].closed]
+            if not valid_dirs:
+                continue
+
+            d = random.choice(valid_dirs)
+
+            if self.grid[y][x].direction[d] == 1:
+                if d == "N":
+                    self.remove_wall(x, y, x, y - 1)
+                elif d == "E":
+                    self.remove_wall(x, y, x + 1, y)
+                elif d == "S":
+                    self.remove_wall(x, y, x, y + 1)
+                elif d == "W":
+                    self.remove_wall(x, y, x - 1, y)
+                walls_removed += 1
+
+    def has_multiple_paths(self) -> bool:
+        entry_pos = self.entry
+        exit_pos = self.exit
+        paths_found = 0
+        visited = set()
+
+        def dfs_search(current_pos: tuple[int, int]) -> None:
+            nonlocal paths_found
+            if paths_found >= 2:
+                return
+
+            if current_pos == exit_pos:
+                paths_found += 1
+                return
+
+            visited.add(current_pos)
+
+            neighbors = self.SolveMaze.get_neighbors(current_pos, self)
+
+            for direction, neighbor_pos in neighbors:
+                if neighbor_pos not in visited:
+                    dfs_search(neighbor_pos)
+
+            visited.remove(current_pos)
+
+        dfs_search(entry_pos)
+        return paths_found >= 2
 
     def fourty_two(self) -> None:
         y = int(self.height / 2)
