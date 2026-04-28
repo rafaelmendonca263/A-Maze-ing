@@ -179,8 +179,8 @@ class MazeGenerator:
     def dfs_backtracing(self, x: int, y: int, perfect: bool = True) -> None:
         self.grid[y][x].visited = True
         directions = ["N", "E", "S", "W"]
-        probably = 0.03
-        if self.height < 13 or self.width < 13:
+        probably = 0.05
+        if self.height < 13 and self.width < 13:
             probably = 0.12
         try:
             while (True):

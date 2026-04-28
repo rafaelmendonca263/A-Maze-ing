@@ -33,7 +33,7 @@ def main(color: bool = False) -> None:
         print("1. Re-generate a new maze")
         print("2. Show/Hide path from entry to exit")
         print("3. Rotate maze colors")
-        print("4. Quit")
+        print("4. Quit\n")
         print("╔═════════════════ Status ══════════════════╗")
         print(f"  ==== Height: {config['HEIGHT']}, Width: {config['WIDTH']}")
         print(f"  ==== Entry: x({config['ENTRY'][0]}), y({config['ENTRY'][1]}"
@@ -70,4 +70,8 @@ def main(color: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except EOFError:
+        print("User kill the program with EOF")
+        exit(1)

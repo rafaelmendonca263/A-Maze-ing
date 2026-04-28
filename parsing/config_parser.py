@@ -1,8 +1,20 @@
-from typing import cast, TYPE_CHECKING
+from typing import cast, TYPE_CHECKING, Optional
+from types import FrameType
+import signal
+import sys
 
 
 if TYPE_CHECKING:
     from mazegen.mazegen import MazeConfig
+
+
+def handle_signal(sig: int, frame: Optional[FrameType]) -> None:
+    if sig == signal.SIGINT:
+        print("\nCtrl+C detected — User kill the program.")
+        sys.exit(1)
+    frame = frame
+    if sig == signal.SIGTSTP:
+        print("\nCtrl+Z detected — No permission to exit of the program.")
 
 
 class ConfigParser:
@@ -156,13 +168,5 @@ class ConfigParser:
             exit(1)
 
 
-if __name__ == "__main__":
-    import sys
-
-    if len(sys.argv) != 2:
-        print("Usage: python3 config_parser.py <config_file>")
-        exit(1)
-
-    parser = ConfigParser(sys.argv[1])
-    config = parser.parse()
-    print(config)
+signal.signal(signal.SIGINT, handle_signal)
+signal.signal(signal.SIGTSTP, handle_signal)
