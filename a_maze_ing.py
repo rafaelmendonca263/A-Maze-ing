@@ -20,10 +20,7 @@ def main(color: bool = False) -> None:
         maze,
         sv.solve_maze
     )
-    while True:
-        if config["PERFECT"] is False:
-            if sv.find_paths() >= 2:
-                break
+
 
     display.display(False, color)
     sv.write_solution()

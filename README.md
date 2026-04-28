@@ -255,21 +255,26 @@ config.txt
 
 # Reusable Code
 
-### Configuration Parser
-- Parses key=value format  
-- Validates input types and constraints  
+## mazegen
+- The entire Mazegenerator class with the nested SolveMaze class to resolve the Maze and the Cell class to represents a cell.
 
-### Grid Structure
-- 2D matrix abstraction  
-- Boundary-safe operations  
 
-### Randomization Module
-- Handles pseudo-random generation
 
-### Logging System
-- Supports debug/info/error levels
+### How to reuse the code?
+- **Install the build if you hasn't installed with:**  
+pip install build  
 
----
+- **Then executes the build:**  
+python3 -m build
+
+- **The build will make two files:**   
+mazegen-1.0.0.tar.gz and mazegen-1.0.0-py3-none-any.whl
+
+- **To install the mazegen module enter:**  
+pip install mazegen-1.0.0-py3-none-any.whl
+
+- **And to extract(view) the module files enter:**  
+tar -xzf mazegen-1.0.0.tar.gz 
 
 # Testing
 
