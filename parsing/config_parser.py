@@ -119,12 +119,12 @@ class ConfigParser:
             elif key == "OUTPUT_FILE":
                 if not value.endswith(".txt"):
                     raise ValueError("OUTPUT_FILE must end with .txt")
-                validated[key] = value  # str
+                validated[key] = value
 
             elif key == "PERFECT":
                 if value not in ["True", "False"]:
                     raise ValueError("PERFECT must be True or False")
-                validated[key] = value == "True"  # bool
+                validated[key] = value == "True"
 
         required = ["WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE"]
         for key in required:
