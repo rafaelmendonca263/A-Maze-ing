@@ -126,7 +126,7 @@ class ConfigParser:
                     raise ValueError("PERFECT must be True or False")
                 validated[key] = value == "True"
 
-        required = ["WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE"]
+        required = ["WIDTH", "HEIGHT", "ENTRY", "EXIT", "OUTPUT_FILE", "PERFECT" ]
         for key in required:
             if key not in validated:
                 raise KeyError(f"Missing required key: {key}")
