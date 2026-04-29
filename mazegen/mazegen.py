@@ -14,14 +14,14 @@ Basic Usage
     from mazegen import MazeGenerator
 
     mg = MazeGenerator(
-        height=10,
+        height=10,             # Maze generation (DFS)
         width=10,
         entry=(0, 0),
         exit=(9, 9),
         output_file="maze.txt",
         perfect=True,
         seed=42
-    )                          # Maze generation (DFS)
+    )
     maze = mg.get_maze()       # Internal structure
     path = mg.get_path()       # Shortest path (BFS)
 
@@ -46,8 +46,6 @@ seed : int, optional
 Public Methods
 --------------
 
-generate()
-    Generates the maze using DFS backtracking.
 get_maze()
     Returns the internal maze representation.
 get_solution()
